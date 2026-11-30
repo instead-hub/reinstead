@@ -373,9 +373,9 @@ mp.msg.INCOMPLETE_SECOND_NOUN = function(w)
 end
 mp.msg.UNKNOWN_OBJ = function(w)
   if not w then
-    p "It doesn’t matter here."
+    p "That doesn’t matter here and now"
   else
-    p ("\"", mp.mrd.lang.cap(w), "\"", " -- that doesn’t matter here.")
+    p ("\"", mp.mrd.lang.cap(w), "\"", " -- that doesn’t matter here and now.")
   end
 end
 mp.msg.INCOMPLETE_EXTRA = function(w)
