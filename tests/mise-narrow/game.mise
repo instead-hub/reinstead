@@ -32,6 +32,8 @@ impl game
       say "пусто или не светится"
     if first != nil
       say "точно есть"
+    if first in box, hall
+      say "в списке: " (show first)
 
 room hall "зал"
   dsc = "Зал."

@@ -135,4 +135,7 @@ _'game'.before_Inv = function(s)
   if first ~= nil then
     std.p "точно есть"
   end
+  if (first == _'box' or first == _'hall') then
+    std.p("в списке: ", fn.show(first))
+  end
 end;

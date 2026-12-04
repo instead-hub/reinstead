@@ -408,12 +408,14 @@ def _value_types(ctx: Context, values: List[Expr], env: Dict[str, Type],
     return res
 
 
-def _check_cond(ctx: Context, cond: Expr, env: Dict[str, Type], owner: Optional[str]):
+def _check_cond(ctx: Context, cond: Expr, env: Dict[str, Type], owner: Optional[str],
+                arg_names: Optional[Dict[int, str]] = None):
     if isinstance(cond, UnaryOp) and cond.op == "not":
-        return _check_cond(ctx, cond.operand, env, owner)
+        return _check_cond(ctx, cond.operand, env, owner, arg_names)
     if isinstance(cond, BinOp) and cond.op in ("and", "or"):
-        _check_cond(ctx, cond.left, env, owner)
-        return _check_cond(ctx, cond.right, narrow(ctx, cond.left, env, cond.op == "and"), owner)
+        _check_cond(ctx, cond.left, env, owner, arg_names)
+        return _check_cond(ctx, cond.right, narrow(ctx, cond.left, env, cond.op == "and", arg_names),
+                           owner, arg_names)
     _check_expr(ctx, cond, env, owner)
 
 
@@ -507,7 +509,7 @@ def _check_if_stmt(ctx: Context, s: IfStmt, env: Dict[str, Type], decl_env: Dict
                    arg_names: Optional[Dict[int, str]], fn_decl: Optional[FnDecl], in_loop: bool):
     cenv = dict(env)
     for cond, body, _l in s.branches:
-        _check_cond(ctx, cond, cenv, owner)
+        _check_cond(ctx, cond, cenv, owner, arg_names)
         benv, bdecl = _narrow_branch(ctx, cond, cenv, decl_env, arg_names)
         _check_stmts(ctx, body, benv, owner, rets, arg_names, fn_decl, in_loop, bdecl)
         cenv = narrow(ctx, cond, cenv, False, arg_names)
@@ -519,7 +521,7 @@ def _check_while_stmt(ctx: Context, s: WhileStmt, env: Dict[str, Type], decl_env
                       owner: Optional[str], rets: Optional[List[Type]],
                       arg_names: Optional[Dict[int, str]], fn_decl: Optional[FnDecl]):
     wenv = dict(env)
-    _check_cond(ctx, s.cond, wenv, owner)
+    _check_cond(ctx, s.cond, wenv, owner, arg_names)
     benv, bdecl = _narrow_branch(ctx, s.cond, wenv, decl_env, arg_names)
     _check_stmts(ctx, s.body, benv, owner, rets, arg_names, fn_decl, True, bdecl)
 
@@ -534,14 +536,14 @@ def _check_match_stmt(ctx: Context, s: MatchStmt, env: Dict[str, Type], decl_env
             raise Error("match: '_' cannot be combined with other patterns", arm_line)
         if has_wild and not guard and idx < len(s.arms) - 1:
             raise Error("match: '_' must be the last arm", arm_line)
-        aenv = dict(env)
-        for p in pats:
-            if not (isinstance(p, Sym) and p.name == "_"):
-                _check_expr(ctx, p, env, owner, st)
-                aenv = narrow(ctx, BinOp(line=p.line, op="==", left=s.subject, right=p),
-                              aenv, True, arg_names)
+        alts = [p for p in pats if not (isinstance(p, Sym) and p.name == "_")]
+        for p in alts:
+            _check_expr(ctx, p, env, owner, st)
+        aenv = narrow(ctx, InOp(line=arm_line, subject=s.subject, alts=alts),
+                      dict(env), True, arg_names) if alts else dict(env)
         if guard:
-            _check_cond(ctx, guard, aenv, owner)
+            _check_cond(ctx, guard, aenv, owner, arg_names)
+            aenv = narrow(ctx, guard, aenv, True, arg_names)
         _check_stmts(ctx, body, aenv, owner, rets, arg_names, fn_decl, in_loop, dict(decl_env))
 
 

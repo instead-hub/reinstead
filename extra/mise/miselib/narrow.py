@@ -6,7 +6,7 @@ from .ast_nodes import (
     MatchStmt, ReturnStmt, Stmt, Sym, UnaryOp,
 )
 from .symbols import CURRENT_EVENT, EVENT, Context, lit_type
-from .types import ANY, NIL, Type, union, without_nil
+from .types import ANY, NIL, Type, is_optional, union, without_nil
 
 
 def returns_all(stmts: List[Stmt]) -> bool:
@@ -26,11 +26,12 @@ def returns_all(stmts: List[Stmt]) -> bool:
     return False
 
 
-def _nonnil(ctx: Context, e: Expr) -> bool:
+def _nonnil(ctx: Context, e: Expr, env: Optional[Dict[str, Type]] = None) -> bool:
     if isinstance(e, Lit):
         return e.kind != "nil"
     if isinstance(e, Sym):
-        return lit_type(ctx, e) != ANY
+        t = env[e.name] if (env and e.name in env) else lit_type(ctx, e)
+        return t not in (ANY, NIL) and not is_optional(t)
     return isinstance(e, (ListLit, DictLit, InterpStr))
 
 
@@ -60,12 +61,26 @@ def _narrow_eq(ctx: Context, cond: BinOp, res: Dict[str, Type], truthy: bool,
         if isinstance(b, Lit) and b.kind == "nil":
             res[a.name] = without_nil(res[a.name]) if ((cond.op == "!=") == truthy) else NIL
             return
-        if _nonnil(ctx, b):
+        if _nonnil(ctx, b, res):
             if (cond.op == "==") == truthy:
                 res[a.name] = without_nil(res[a.name])
             break
     if cond.op == "==" and truthy and _is_event_sym(cond.left, res) and isinstance(cond.right, Sym):
         _narrow_event_args(ctx, [cond.right.name], res, arg_names)
+
+
+def _narrow_in(ctx: Context, cond: InOp, res: Dict[str, Type], truthy: bool,
+               arg_names: Optional[Dict[int, str]]):
+    if isinstance(cond.subject, Sym) and cond.subject.name in res and cond.alts:
+        name = cond.subject.name
+        if truthy and all(_nonnil(ctx, a, res) for a in cond.alts):
+            res[name] = without_nil(res[name])
+        elif truthy and all(isinstance(a, Lit) and a.kind == "nil" for a in cond.alts):
+            res[name] = NIL
+        elif not truthy and any(isinstance(a, Lit) and a.kind == "nil" for a in cond.alts):
+            res[name] = without_nil(res[name])
+    if truthy and _is_event_sym(cond.subject, res):
+        _narrow_event_args(ctx, [a.name for a in cond.alts if isinstance(a, Sym)], res, arg_names)
 
 
 def narrow(ctx: Context, cond: Expr, env: Dict[str, Type], truthy: bool,
@@ -80,8 +95,8 @@ def narrow(ctx: Context, cond: Expr, env: Dict[str, Type], truthy: bool,
             res[cond.name] = without_nil(res[cond.name]) if truthy else NIL
         case UnaryOp(op="not"):
             return narrow(ctx, cond.operand, env, not truthy, arg_names)
-        case InOp() if truthy and _is_event_sym(cond.subject, res):
-            _narrow_event_args(ctx, [a.name for a in cond.alts if isinstance(a, Sym)], res, arg_names)
+        case InOp():
+            _narrow_in(ctx, cond, res, truthy, arg_names)
         case BinOp(op="and") if truthy:
             return narrow(ctx, cond.right, narrow(ctx, cond.left, env, True, arg_names),
                           True, arg_names)
