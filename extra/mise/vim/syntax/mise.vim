@@ -21,11 +21,11 @@ syn region miseComment start=/^\s*\zs#\%(\s\|$\)/ end=/$/ keepend contains=@Spel
 syn region miseComment start=/\s\zs#\%(\s\|$\)/ end=/$/ keepend contains=@Spell
 
 " --- строки ---
-syn region miseString start=/"/ skip=/\\"/ end=/"/ oneline
-syn region miseString start=/'/ skip=/\\'/ end=/'/ oneline
-syn region miseLongString matchgroup=miseLongDelim start=/\[\[/ end=/\]\]/ keepend
-syn region miseLongString matchgroup=miseLongDelim start=/\[=\[/ end=/\]=\]/ keepend
-syn region miseLongString matchgroup=miseLongDelim start=/\[==\[/ end=/\]==\]/ keepend
+syn region miseString start=/"/ skip=/\\"/ end=/"/ oneline contains=@Spell
+syn region miseString start=/'/ skip=/\\'/ end=/'/ oneline contains=@Spell
+syn region miseLongString matchgroup=miseLongDelim start=/\[\[/ end=/\]\]/ keepend contains=@Spell
+syn region miseLongString matchgroup=miseLongDelim start=/\[=\[/ end=/\]=\]/ keepend contains=@Spell
+syn region miseLongString matchgroup=miseLongDelim start=/\[==\[/ end=/\]==\]/ keepend contains=@Spell
 syn region miseRaw start=/`/ end=/`/ oneline
 
 " --- литералы ---
