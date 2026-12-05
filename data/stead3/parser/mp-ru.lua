@@ -206,9 +206,9 @@ end
 
 mp.msg.UNKNOWN_OBJ = function(w)
   if not w then
-    p ("Здесь и сейчас это не имеет значения.")
+    p ("Здесь это неважно.")
   else
-    p ("\"", mp.mrd.lang.cap(w), "\"", " -- здесь и сейчас это не имеет значения.")
+    p ("\"", mp.mrd.lang.cap(w), "\"", " -- здесь это неважно.")
   end
 end
 mp.msg.NOTHING_OBJ = "Ничего подходящего нет."
