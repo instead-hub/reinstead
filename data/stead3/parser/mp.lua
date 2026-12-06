@@ -1879,8 +1879,8 @@ end
 --   unknown -- { word = <unrecognized word>, lev = <arg rank>, noun = <bool> }
 --              or { word = ..., lev = ..., skip = true } for skipped words
 --   multi   -- { word = <ambiguous noun>, lev = <arg rank> }
-local function finalize(matches, hints, unknown, multi)
-  if #matches > 0 and #unknown > 0 and
+local function finalize(matches, hints, unknown, multi, compl)
+  if #matches > 0 and #unknown > 0 and (not compl or #hints == 0) and
     not matches[1].extra and
     matches[1].skip == 0 and
     not matches[1].vargs then
@@ -2152,7 +2152,7 @@ function mp:match(verb, w, compl)
   local extra
   matches, extra = drop_extra(matches, out.unknown, out.multi)
   extra = extra or extra_hint
-  local m, h, u, mu = finalize(matches, out.hints, out.unknown, out.multi)
+  local m, h, u, mu = finalize(matches, out.hints, out.unknown, out.multi, compl)
   return m, h, u, mu, extra
 end
 

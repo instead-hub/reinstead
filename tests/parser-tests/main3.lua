@@ -223,6 +223,8 @@ local function test_completion()
 	ok("дополнение 'вз' содержит 'взять'", has_word(complete "вз", 'взять'))
 	ok("дополнение 'взять к' содержит 'камень'", has_word(complete "взять к", 'камень'))
 	ok("дополнение 'осмотреть я' содержит 'ящик'", has_word(complete "осмотреть я", 'ящик'))
+	ok("дополнение 'резать камень ключ' содержит 'ключом'",
+		has_word(complete "резать камень ключ", 'ключом'))
 end
 
 local function test_grammar()
