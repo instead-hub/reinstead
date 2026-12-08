@@ -1274,7 +1274,7 @@ Verb {
 Verb {
     "~ использ/овать,воспольз/оваться",
     "{noun}/вн : Use",
-    "{noun}/тв : Use",
+    "~ {noun}/тв : Use",
 }
 
 if DEBUG then
