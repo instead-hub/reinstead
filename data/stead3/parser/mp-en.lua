@@ -373,9 +373,9 @@ mp.msg.INCOMPLETE_SECOND_NOUN = function(w)
 end
 mp.msg.UNKNOWN_OBJ = function(w)
   if not w then
-    p "Nothing is said about that here."
+    p "There's nothing about that here."
   else
-    p ("\"", mp.mrd.lang.cap(w), "\"", " -- nothing is said about that here.")
+    p ("\"", mp.mrd.lang.cap(w), "\"", " -- there's nothing about that here.")
   end
 end
 mp.msg.INCOMPLETE_EXTRA = function(w)
