@@ -16,7 +16,7 @@ type verb = [
   #MetaNoun, #MetaRestart, #MetaSave, #MetaTrace, #MetaTranscript, #MetaUndo,
   #MetaWord, #Next, #No, #Open, #Pull, #Push, #Rub, #Search, #Show, #Sing,
   #Sleep, #Smell, #Swim, #SwitchOff, #SwitchOn, #Take, #Talk, #Taste,
-  #Tear, #Tell, #Think, #ThrowAt, #Tie, #Touch, #Turn, #Unlock, #Wait,
+  #Tear, #Tell, #Think, #ThrowAt, #Tie, #Touch, #Turn, #Unlock, #Use, #Wait,
   #Wake, #Walk, #Wave, #Wear, #Yes,
 ]
 
