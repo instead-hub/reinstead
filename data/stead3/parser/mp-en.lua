@@ -1213,6 +1213,7 @@ Verb {
 }
 
 Verb {
+    '#Use',
     "~ use",
     "{noun} : Use",
 }
