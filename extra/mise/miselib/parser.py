@@ -5,7 +5,7 @@ from .lexer import Token, tokenize
 from .types import ANY, Fn, Name, Ref, Tbl, Type, opt, union
 
 PHASES = frozenset({"on", "before", "after", "post", "life"})
-META_KEYS = frozenset({"game", "name", "version", "author", "info"})
+META_KEYS = frozenset({"game", "name", "version", "author", "info", "UUID"})
 LUA_KEYWORDS = frozenset({
     "and", "break", "do", "else", "elseif", "end", "false", "for",
     "function", "goto", "if", "in", "local", "nil", "not", "or",

@@ -821,7 +821,7 @@ top_item  ::= header_decl | "lang" IDENT | ("include" | "require" | "fmt") ident
             | entry_decl | extern_decl | vars_decl | fn_decl
             | verb_decl | object_decl | impl_decl | talk_decl | lua_decl
 
-header_decl ::= ("game" | "name" | "author" | "version" | "info") STRING
+header_decl ::= ("game" | "name" | "author" | "version" | "info" | "UUID") STRING
 
 ident_list  ::= IDENT { "," IDENT }
 

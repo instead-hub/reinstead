@@ -57,7 +57,7 @@
 
 (defconst mise--directives
   (mise--words '("name" "version" "author" "info" "lang" "fmt"
-                 "include" "require"))
+                 "include" "require" "UUID"))
   "The top-level directives of a mise file.")
 
 (defconst mise--operators (mise--words '("and" "or" "not" "in"))
