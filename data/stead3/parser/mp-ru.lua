@@ -556,7 +556,7 @@ mp.msg.Tell.SELF = "Беседы не получилось."
 --"безмолвен"
 mp.msg.Tell.NOTLIVE = "{#First} {#word/безмолвен,#first}."
 --"отреагировать"
-mp.msg.Tell.LIVE = "{#First} никак не {#word/отреагировать,#first}."
+mp.msg.Tell.LIVE = "{#First} никак не {#word/отреагировать,прш,#first}."
 --"нашёл"
 mp.msg.Tell.EMPTY = "{#Me} не {#word/нашёл,#me,прш} что сказать."
 
