@@ -270,6 +270,53 @@ local function test_grammar()
 		stable and (first == key1 or first == key2))
 end
 
+local function test_shortcuts()
+	local so_cases = {
+		{ "стойки", "со стойки" },
+		{ "стойки верификации", "со стойки верификации" },
+		{ "стола капитана", "со стола капитана" },
+		{ "ключа стойки", "с ключа стойки" },
+		{ "шкафа", "со шкафа" },
+		{ "стены", "со стены" },
+		{ "щита", "со щита" },
+		{ "льда", "со льда" },
+		{ "мха", "со мха" },
+		{ "листа", "с листа" },
+		{ "ключа", "с ключа" },
+		{ "ящика", "с ящика" },
+	}
+	for _, c in ipairs(so_cases) do
+		local got = mp.shortcut.so(c[1])
+		ok("so: " .. c[1] .. " -> " .. c[2], got == c[2], got)
+	end
+
+	local vo_cases = {
+		{ "верификации", "в верификации" },
+		{ "столе", "в столе" },
+		{ "ящике", "в ящике" },
+		{ "власти", "во власти" },
+		{ "фляге", "во фляге" },
+		{ "рту", "во рту" },
+		{ "льду", "во льду" },
+		{ "мне", "во мне" },
+		{ "что", "во что" },
+		{ "щах", "во щах" },
+		{ "ящике входа", "в ящике входа" },
+		{ "власти ящика", "во власти ящика" },
+	}
+	for _, c in ipairs(vo_cases) do
+		local got = mp.shortcut.vo(c[1])
+		ok("vo: " .. c[1] .. " -> " .. c[2], got == c[2], got)
+	end
+
+	ok("fmt so: стойки верификации",
+		mp.fmt("{#so/стойки верификации}") == "со стойки верификации",
+		mp.fmt("{#so/стойки верификации}"))
+	ok("fmt vo: власти",
+		mp.fmt("{#vo/власти}") == "во власти",
+		mp.fmt("{#vo/власти}"))
+end
+
 local function test_regressions()
 	-- 1. mplib.lua: an inaccessible second object must be detected even
 	-- if the first argument is a room (it used to check first).
@@ -318,6 +365,7 @@ function init()
 		test_patterns()
 		test_completion()
 		test_grammar()
+		test_shortcuts()
 		test_regressions()
 	end)
 	if not ok_all then
