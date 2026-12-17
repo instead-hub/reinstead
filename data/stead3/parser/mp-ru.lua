@@ -714,10 +714,10 @@ function mp.shortcut.vo(hint)
     ["мне"] = true,
     ["что"] = true,
   }
-  w = w[#w]
-  if mp.utf.len(w) > 2 and
-    (vow(char(w, 1) == 'в' or vow(char(w, 1) == 'ф') and
-    not vow(char(w, 2)))) or excl[w] then
+  w = w[1]
+  local c1, c2 = char(w, 1), char(w, 2)
+  if (mp.utf.len(w) > 2 and
+    (((c1 == 'в' or c1 == 'ф') and not vow(c2)) or c1 == 'щ')) or excl[w] then
     return "во ".. hint
   end
   return "в ".. hint
@@ -736,14 +736,10 @@ function mp.shortcut.so(hint)
 
   local w = std.split(mp.mrd.lang.norm(hint))
   local utf = mp.utf
-  w = w[#w]
+  w = w[1]
+  local c1, c2 = utf.char(w, 1), utf.char(w, 2)
   if utf.len(w) > 2 and
-    ((so[utf.char(w, 1)] and
-    not lang.is_vowel(utf.char(w, 2))) or utf.char(w, 1) == 'щ') then
-    return "со ".. hint
-  end
-  if utf.len(w) > 2 and utf.char(w, 1) == 'л' and utf.char(w, 2) == 'ь' and
-    not lang.is_vowel(utf.char(w, 2)) then
+    ((so[c1] and not lang.is_vowel(c2)) or c1 == 'щ') then
     return "со ".. hint
   end
   return "с ".. hint
