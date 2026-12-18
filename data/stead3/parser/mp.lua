@@ -2418,7 +2418,7 @@ function mp:log(t)
 end
 
 function mp:show_prompt(inp)
-  if std.cmd[1] == 'look' then
+  if std.cmd[1] == 'look' and game:time() == 0 then
     return false
   end
   if std.here():has 'noprompt' then
@@ -2476,7 +2476,7 @@ function mp:parse(inp)
       return r
     end
   else
-    if std.cmd[1] ~= 'look' and prompt ~= false then
+    if prompt ~= false then
       self:correct(inp)
     end
     -- here we do action
@@ -2953,7 +2953,7 @@ function(cmd)
         std.me():moved(false)
         std.me():need_scene(false)
       end
-      r, v = mp:key_enter(cmd[1] == 'look')
+      r, v = mp:key_enter()
       n = true
     until not mp:autoplay_pending() or mp:noparser()
     std.busy(false)
