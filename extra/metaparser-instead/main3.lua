@@ -1,7 +1,7 @@
 --$Name:МЕТАПАРСЕР$
+require "adopt"
 
 local oreset = std.reset
-
 function std.reset(s, fname, ...)
 	if fname then
 		local dir = fname:gsub("^(.+[\\/])[^\\/]+$", "%1");
