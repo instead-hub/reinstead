@@ -1,0 +1,6 @@
+game "t"
+lang ru
+include stdlib
+
+fn init()
+  MSG_UNKNOWN_OBJ = 42

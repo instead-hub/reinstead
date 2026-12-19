@@ -1,0 +1,24 @@
+game "msg-catalog"
+
+lang ru
+
+include stdlib
+
+# Переопределение сообщений парсера через каталог MSG_* (lvalue) в init:
+# строка, функция с параметром и вложенное сообщение события.
+fn init()
+  MSG_HELP = "Своя справка."
+  MSG_UNKNOWN_OBJ = &(w: str) say "Не знаю предмета: {w}"
+  MSG_ATTACK_LIFE = "Агрессия ни к чему."
+
+obj cat "кот" : animate
+  description = "Кот."
+
+room hall "зал"
+  dsc = "Зал."
+
+impl cat
+  found_in = hall
+
+fn start(load)
+  player:move hall
