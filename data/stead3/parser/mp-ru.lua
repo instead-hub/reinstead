@@ -82,18 +82,25 @@ local function endswith(w, t)
   return not not w:find(t..'$')
 end
 
+local function trim2(verb)
+  local utf = mp.utf
+  local len = #verb
+  len = len - utf.bb(verb, len)
+  len = len - utf.bb(verb, len)
+  return verb:sub(1, len)
+end
+
 function mp:verb_filter(w)
   if #w > 1 then
     return true
   end
   local utf = mp.utf
   local verb = w[1]
-  local t = utf.chars(w[1])
-  if endswith(verb, 'ся') or endswith(verb, 'сь') or endswith(verb, 'те') then
-    local len = #verb
-    len = len - utf.bb(verb, len)
-    len = len - utf.bb(verb, len)
-    verb = verb:sub(1, len)
+  if endswith(verb, 'ся') or endswith(verb, 'сь') then
+    verb = trim2(verb)
+  end
+  if endswith(verb, 'те') then
+    verb = trim2(verb)
   end
   if endswith(verb, 'и') or endswith(verb, 'ь') then
     return true
