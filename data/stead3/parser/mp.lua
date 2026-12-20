@@ -2491,11 +2491,7 @@ std.world.display = function(s, state)
     local r = std.call(game, 'dsc')
     if type(r) == 'string' then
       first = true
-      if mp._pager_mode then
-        mp.text = fmt.anchor() .. r .. '^^' -- .. fmt.anchor()
-      else
-        mp.text = r .. '^^'
-      end
+      mp.text = r .. '^^'
     end
     mp.started = true
   end
