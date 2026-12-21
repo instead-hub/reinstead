@@ -212,9 +212,9 @@ end
 end
 
 function input:text(sym)
-  if sym == " " then -- in old key logic
-    return false
-  end
+--  if sym == " " then -- in old key logic
+--    return false
+--  end
   if iface:raw_mode() then
     return false
   end
@@ -405,6 +405,9 @@ function mp:key(key)
   if key == 'space' then
 --    local inp = mp:docompl(self.inp)
 --    if inp == self.inp then
+      if use_text_event() then
+        return false
+      end
       mp:inp_insert(' ')
 --    else
 --      self.inp = inp
