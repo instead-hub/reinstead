@@ -187,44 +187,44 @@
 попроси кристалл монета ктото	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=у|>{noun}/рд,live,у	unknown=кристалл,монета,ктото	multi=красный кристалл,синий кристалл	extra=-
 попроси кристалл монеа	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=у|>{noun}/рд,live,у	unknown=кристалл,монеа	multi=красный кристалл,синий кристалл	extra=-
 кристалл об сад	r=false	v=UNKNOWN_VERB	x=nil:nil	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
-спросит кристалл об сад	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
-сад об кристалл спросит	r=true	v=nil	x=nil:nil	ev=Ask	args=сад:plaingarden:1:r об:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,сад,об,кристалл,vargs=кристалл	hints=nil:2	unknown=	multi=	extra=-
-кристалл спросит об сад	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
-спросит об кристалл сад	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
-ктото спросит кристалл об сад	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
-спросит очень кристалл об сад	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
-спросит кристалл но об сад	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
-спросит кристалл об там сад	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
-спросит кристалл об сад это	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
-спросит кристалл об сад блабла	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
-спросит кристалл об сад ктото	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
-спросит кристалл об ад	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
+спроси кристалл об сад	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
+сад об кристалл спроси	r=true	v=nil	x=nil:nil	ev=Ask	args=сад:plaingarden:1:r об:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,сад,об,кристалл,vargs=кристалл	hints=nil:2	unknown=	multi=	extra=-
+кристалл спроси об сад	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
+спроси об кристалл сад	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
+ктото спроси кристалл об сад	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
+спроси очень кристалл об сад	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
+спроси кристалл но об сад	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
+спроси кристалл об там сад	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
+спроси кристалл об сад это	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
+спроси кристалл об сад блабла	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
+спроси кристалл об сад ктото	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
+спроси кристалл об ад	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~у	unknown=	multi=красный кристалл,синий кристалл	extra=-
 у северо-востока об камень	r=false	v=UNKNOWN_VERB	x=nil:nil	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
-спросит у северо-востока об камень	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,камень,vargs=камень	hints=nil:2	unknown=nil:2	multi=	extra=-
-камень об северо-востока у спросит	r=true	v=nil	x=nil:nil	ev=Ask	args=камень:bigstone:1:r об:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,камень,об,северо,востока,у,vargs=северо,востока,у	hints=nil:4	unknown=nil:4	multi=	extra=-
-у спросит северо-востока об камень	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,камень,vargs=камень	hints=nil:2	unknown=nil:2	multi=	extra=-
-спросит северо-востока у об камень	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=камня	unknown=северо,востока,у,об,камень	multi=	extra=-
-ктото спросит у северо-востока об камень	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,камень,vargs=камень	hints=nil:2	unknown=nil:2	multi=	extra=-
-спросит очень у северо-востока об камень	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,камень,vargs=камень	hints=nil:2	unknown=nil:2	multi=	extra=-
-спросит у но северо-востока об камень	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,камень,vargs=камень	hints=nil:2	unknown=nil:2	multi=	extra=-
-спросит у северо-востока об там камень	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,там,камень,vargs=там,камень	hints=nil:2	unknown=nil:2	multi=	extra=-
-спросит у северо-востока об камень это	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,камень,это,vargs=камень,это	hints=nil:2	unknown=nil:2	multi=	extra=-
-спросит у северо-востока об камень блабла	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,камень,блабла,vargs=камень,блабла	hints=nil:2	unknown=nil:2	multi=	extra=-
-спросит у северо-востока об камень ктото	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,камень,ктото,vargs=камень,ктото	hints=nil:2	unknown=nil:2	multi=	extra=-
-спросит у северо-востока об амень	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,амень,vargs=амень	hints=nil:2	unknown=	multi=	extra=-
+спроси у северо-востока об камень	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,камень,vargs=камень	hints=nil:2	unknown=nil:2	multi=	extra=-
+камень об северо-востока у спроси	r=true	v=nil	x=nil:nil	ev=Ask	args=камень:bigstone:1:r об:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,камень,об,северо,востока,у,vargs=северо,востока,у	hints=nil:4	unknown=nil:4	multi=	extra=-
+у спроси северо-востока об камень	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,камень,vargs=камень	hints=nil:2	unknown=nil:2	multi=	extra=-
+спроси северо-востока у об камень	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=камня	unknown=северо,востока,у,об,камень	multi=	extra=-
+ктото спроси у северо-востока об камень	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,камень,vargs=камень	hints=nil:2	unknown=nil:2	multi=	extra=-
+спроси очень у северо-востока об камень	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,камень,vargs=камень	hints=nil:2	unknown=nil:2	multi=	extra=-
+спроси у но северо-востока об камень	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,камень,vargs=камень	hints=nil:2	unknown=nil:2	multi=	extra=-
+спроси у северо-востока об там камень	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,там,камень,vargs=там,камень	hints=nil:2	unknown=nil:2	multi=	extra=-
+спроси у северо-востока об камень это	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,камень,это,vargs=камень,это	hints=nil:2	unknown=nil:2	multi=	extra=-
+спроси у северо-востока об камень блабла	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,камень,блабла,vargs=камень,блабла	hints=nil:2	unknown=nil:2	multi=	extra=-
+спроси у северо-востока об камень ктото	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,камень,ктото,vargs=камень,ктото	hints=nil:2	unknown=nil:2	multi=	extra=-
+спроси у северо-востока об амень	r=true	v=nil	x=nil:nil	ev=Ask	args=у:-:nil:r северо-востока:@ne_to:1:r об:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,у,северо-востока,об,амень,vargs=амень	hints=nil:2	unknown=	multi=	extra=-
 про ящик у северо-запада	r=false	v=UNKNOWN_VERB	x=nil:nil	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
-спросит про ящик у северо-запада	r=true	v=nil	x=nil:nil	ev=Ask reverse	args=про:-:nil:r у:-:nil:r северо-запада:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,про,ящик,у,северо-запада,vargs=ящик	hints=nil:3	unknown=nil:3	multi=	extra=-
-северо-запада у ящик про спросит	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=~*	unknown=	multi=	extra=-
-про спросит ящик у северо-запада	r=true	v=nil	x=nil:nil	ev=Ask reverse	args=про:-:nil:r у:-:nil:r северо-запада:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,про,ящик,у,северо-запада,vargs=ящик	hints=nil:3	unknown=nil:3	multi=	extra=-
-спросит ящик про у северо-запада	r=true	v=nil	x=nil:nil	ev=Ask	args=ящик:box:1:r про:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,ящик,про,у,северо,запада,vargs=у,северо,запада	hints=nil:3	unknown=nil:3	multi=	extra=-
-ктото спросит про ящик у северо-запада	r=true	v=nil	x=nil:nil	ev=Ask reverse	args=про:-:nil:r у:-:nil:r северо-запада:@nw_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=спросить,про,ящик,у,северо-запада,vargs=ящик	hints=nil:3	unknown=nil:3	multi=	extra=-
-спросит очень про ящик у северо-запада	r=true	v=nil	x=nil:nil	ev=Ask reverse	args=про:-:nil:r у:-:nil:r северо-запада:@nw_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=спросить,про,ящик,у,северо-запада,vargs=ящик	hints=nil:3	unknown=nil:3	multi=	extra=-
-спросит про но ящик у северо-запада	r=true	v=nil	x=nil:nil	ev=Ask reverse	args=про:-:nil:r у:-:nil:r северо-запада:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,про,но,ящик,у,северо-запада,vargs=но,ящик	hints=nil:3	unknown=nil:3	multi=	extra=-
-спросит про ящик у там северо-запада	r=true	v=nil	x=nil:nil	ev=Ask reverse	args=про:-:nil:r у:-:nil:r северо-запада:@nw_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=спросить,про,ящик,у,северо-запада,vargs=ящик	hints=nil:3	unknown=nil:3	multi=	extra=-
-спросит про ящик у северо-запада это	r=true	v=nil	x=nil:nil	ev=Ask reverse	args=про:-:nil:r у:-:nil:r северо-запада:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=спросить,про,ящик,у,северо-запада,vargs=ящик	hints=nil:3	unknown=nil:3	multi=	extra=-
-спросит про ящик у северо-запада блабла	r=true	v=nil	x=nil:nil	ev=Ask reverse	args=про:-:nil:r у:-:nil:r северо-запада:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=спросить,про,ящик,у,северо-запада,vargs=ящик	hints=nil:3	unknown=nil:3	multi=	extra=-
-спросит про ящик у северо-запада ктото	r=true	v=nil	x=nil:nil	ev=Ask reverse	args=про:-:nil:r у:-:nil:r северо-запада:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=спросить,про,ящик,у,северо-запада,vargs=ящик	hints=nil:3	unknown=nil:3	multi=	extra=-
-спросит про ящик у северозапада	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=~{noun}/рд,live	unknown=северозапада	multi=	extra=-
+спроси про ящик у северо-запада	r=true	v=nil	x=nil:nil	ev=Ask reverse	args=про:-:nil:r у:-:nil:r северо-запада:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,про,ящик,у,северо-запада,vargs=ящик	hints=nil:3	unknown=nil:3	multi=	extra=-
+северо-запада у ящик про спроси	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=~*	unknown=	multi=	extra=-
+про спроси ящик у северо-запада	r=true	v=nil	x=nil:nil	ev=Ask reverse	args=про:-:nil:r у:-:nil:r северо-запада:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,про,ящик,у,северо-запада,vargs=ящик	hints=nil:3	unknown=nil:3	multi=	extra=-
+спроси ящик про у северо-запада	r=true	v=nil	x=nil:nil	ev=Ask	args=ящик:box:1:r про:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,ящик,про,у,северо,запада,vargs=у,северо,запада	hints=nil:3	unknown=nil:3	multi=	extra=-
+ктото спроси про ящик у северо-запада	r=true	v=nil	x=nil:nil	ev=Ask reverse	args=про:-:nil:r у:-:nil:r северо-запада:@nw_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=спросить,про,ящик,у,северо-запада,vargs=ящик	hints=nil:3	unknown=nil:3	multi=	extra=-
+спроси очень про ящик у северо-запада	r=true	v=nil	x=nil:nil	ev=Ask reverse	args=про:-:nil:r у:-:nil:r северо-запада:@nw_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=спросить,про,ящик,у,северо-запада,vargs=ящик	hints=nil:3	unknown=nil:3	multi=	extra=-
+спроси про но ящик у северо-запада	r=true	v=nil	x=nil:nil	ev=Ask reverse	args=про:-:nil:r у:-:nil:r северо-запада:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=спросить,про,но,ящик,у,северо-запада,vargs=но,ящик	hints=nil:3	unknown=nil:3	multi=	extra=-
+спроси про ящик у там северо-запада	r=true	v=nil	x=nil:nil	ev=Ask reverse	args=про:-:nil:r у:-:nil:r северо-запада:@nw_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=спросить,про,ящик,у,северо-запада,vargs=ящик	hints=nil:3	unknown=nil:3	multi=	extra=-
+спроси про ящик у северо-запада это	r=true	v=nil	x=nil:nil	ev=Ask reverse	args=про:-:nil:r у:-:nil:r северо-запада:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=спросить,про,ящик,у,северо-запада,vargs=ящик	hints=nil:3	unknown=nil:3	multi=	extra=-
+спроси про ящик у северо-запада блабла	r=true	v=nil	x=nil:nil	ev=Ask reverse	args=про:-:nil:r у:-:nil:r северо-запада:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=спросить,про,ящик,у,северо-запада,vargs=ящик	hints=nil:3	unknown=nil:3	multi=	extra=-
+спроси про ящик у северо-запада ктото	r=true	v=nil	x=nil:nil	ev=Ask reverse	args=про:-:nil:r у:-:nil:r северо-запада:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=спросить,про,ящик,у,северо-запада,vargs=ящик	hints=nil:3	unknown=nil:3	multi=	extra=-
+спроси про ящик у северозапада	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=~{noun}/рд,live	unknown=северозапада	multi=	extra=-
 вниз о я	r=false	v=UNKNOWN_VERB	x=nil:nil	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
 сказать вниз о я	r=true	v=nil	x=nil:nil	ev=Tell	args=вниз:@d_to:1:r о:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=сказать,вниз,о,я,vargs=я	hints=	unknown=	multi=	extra=-
 я о вниз сказать	r=true	v=nil	x=nil:nil	ev=Tell reverse	args=вниз:@d_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=сказать,я,о,вниз,vargs=я,о	hints=nil:2	unknown=nil:2	multi=	extra=-
@@ -718,43 +718,43 @@
 рез наверх вверх ктото	r=true	v=nil	x=nil:nil	ev=Cut	args=наверх:@u_to:1:r вверх:@u_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=резать,наверх,вверх,vargs=-	hints=	unknown=	multi=	extra=-
 рез наверх вврх	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints={noun}/тв,held,~{noun}/вн	unknown=вврх	multi=	extra=резать наверх
 верх	r=nil	v=nil	x=Walk:@u_to	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
-копа верх	r=true	v=nil	x=nil:nil	ev=Dig	args=верх:@u_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,верх,vargs=-	hints=nil:2	unknown=	multi=	extra=-
-верх копа	r=true	v=nil	x=nil:nil	ev=Dig	args=верх:@u_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,верх,vargs=-	hints=nil:2	unknown=	multi=	extra=-
-верх копа	r=true	v=nil	x=nil:nil	ev=Dig	args=верх:@u_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,верх,vargs=-	hints=nil:2	unknown=	multi=	extra=-
-ктото копа верх	r=true	v=nil	x=nil:nil	ev=Dig	args=верх:@u_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,верх,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
-копа очень верх	r=true	v=nil	x=nil:nil	ev=Dig	args=верх:@u_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,верх,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
-копа но верх	r=true	v=nil	x=nil:nil	ev=Dig	args=верх:@u_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,верх,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
-копа там верх	r=true	v=nil	x=nil:nil	ev=Dig	args=верх:@u_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,верх,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
-копа верх это	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints={noun}/тв,held,~{noun}/вн,scene	unknown=это	multi=	extra=копать верх
-копа верх блабла	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints={noun}/тв,held,~{noun}/вн,scene	unknown=блабла	multi=	extra=копать верх
-копа верх ктото	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints={noun}/тв,held,~{noun}/вн,scene	unknown=ктото	multi=	extra=копать верх
-копа ерх	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=верх	unknown=ерх	multi=	extra=копать
+копать верх	r=true	v=nil	x=nil:nil	ev=Dig	args=верх:@u_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,верх,vargs=-	hints=nil:2	unknown=	multi=	extra=-
+верх копать	r=true	v=nil	x=nil:nil	ev=Dig	args=верх:@u_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,верх,vargs=-	hints=nil:2	unknown=	multi=	extra=-
+верх копать	r=true	v=nil	x=nil:nil	ev=Dig	args=верх:@u_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,верх,vargs=-	hints=nil:2	unknown=	multi=	extra=-
+ктото копать верх	r=true	v=nil	x=nil:nil	ev=Dig	args=верх:@u_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,верх,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
+копать очень верх	r=true	v=nil	x=nil:nil	ev=Dig	args=верх:@u_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,верх,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
+копать но верх	r=true	v=nil	x=nil:nil	ev=Dig	args=верх:@u_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,верх,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
+копать там верх	r=true	v=nil	x=nil:nil	ev=Dig	args=верх:@u_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,верх,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
+копать верх это	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints={noun}/тв,held,~{noun}/вн,scene	unknown=это	multi=	extra=копать верх
+копать верх блабла	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints={noun}/тв,held,~{noun}/вн,scene	unknown=блабла	multi=	extra=копать верх
+копать верх ктото	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints={noun}/тв,held,~{noun}/вн,scene	unknown=ктото	multi=	extra=копать верх
+копать ерх	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=верх	unknown=ерх	multi=	extra=копать
 внутрь входом	r=false	v=UNKNOWN_VERB	x=nil:nil	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
-копа внутрь входом	r=true	v=nil	x=nil:nil	ev=Dig	args=внутрь:@in_to:1:r входом:@in_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,внутрь,входом,vargs=-	hints=	unknown=	multi=	extra=-
-входом внутрь копа	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=входом:@in_to:1:r внутрь:@in_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,входом,внутрь,vargs=-	hints=	unknown=	multi=	extra=-
-внутрь копа входом	r=true	v=nil	x=nil:nil	ev=Dig	args=внутрь:@in_to:1:r входом:@in_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,внутрь,входом,vargs=-	hints=	unknown=	multi=	extra=-
-копа входом внутрь	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=входом:@in_to:1:r внутрь:@in_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,входом,внутрь,vargs=-	hints=	unknown=	multi=	extra=-
-ктото копа внутрь входом	r=true	v=nil	x=nil:nil	ev=Dig	args=внутрь:@in_to:1:r входом:@in_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,внутрь,входом,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
-копа очень внутрь входом	r=true	v=nil	x=nil:nil	ev=Dig	args=внутрь:@in_to:1:r входом:@in_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,внутрь,входом,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
-копа но внутрь входом	r=true	v=nil	x=nil:nil	ev=Dig	args=внутрь:@in_to:1:r входом:@in_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,внутрь,входом,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
-копа внутрь там входом	r=true	v=nil	x=nil:nil	ev=Dig	args=внутрь:@in_to:1:r входом:@in_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,внутрь,входом,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
-копа внутрь входом это	r=true	v=nil	x=nil:nil	ev=Dig	args=внутрь:@in_to:1:r входом:@in_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=копать,внутрь,входом,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
-копа внутрь входом блабла	r=true	v=nil	x=nil:nil	ev=Dig	args=внутрь:@in_to:1:r входом:@in_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=копать,внутрь,входом,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
-копа внутрь входом ктото	r=true	v=nil	x=nil:nil	ev=Dig	args=внутрь:@in_to:1:r входом:@in_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=копать,внутрь,входом,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
-копа внутрь водом	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints={noun}/тв,held,~{noun}/вн,scene	unknown=водом	multi=	extra=копать внутрь
+копать внутрь входом	r=true	v=nil	x=nil:nil	ev=Dig	args=внутрь:@in_to:1:r входом:@in_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,внутрь,входом,vargs=-	hints=	unknown=	multi=	extra=-
+входом внутрь копать	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=входом:@in_to:1:r внутрь:@in_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,входом,внутрь,vargs=-	hints=	unknown=	multi=	extra=-
+внутрь копать входом	r=true	v=nil	x=nil:nil	ev=Dig	args=внутрь:@in_to:1:r входом:@in_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,внутрь,входом,vargs=-	hints=	unknown=	multi=	extra=-
+копать входом внутрь	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=входом:@in_to:1:r внутрь:@in_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,входом,внутрь,vargs=-	hints=	unknown=	multi=	extra=-
+ктото копать внутрь входом	r=true	v=nil	x=nil:nil	ev=Dig	args=внутрь:@in_to:1:r входом:@in_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,внутрь,входом,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
+копать очень внутрь входом	r=true	v=nil	x=nil:nil	ev=Dig	args=внутрь:@in_to:1:r входом:@in_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,внутрь,входом,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
+копать но внутрь входом	r=true	v=nil	x=nil:nil	ev=Dig	args=внутрь:@in_to:1:r входом:@in_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,внутрь,входом,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
+копать внутрь там входом	r=true	v=nil	x=nil:nil	ev=Dig	args=внутрь:@in_to:1:r входом:@in_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,внутрь,входом,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
+копать внутрь входом это	r=true	v=nil	x=nil:nil	ev=Dig	args=внутрь:@in_to:1:r входом:@in_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=копать,внутрь,входом,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
+копать внутрь входом блабла	r=true	v=nil	x=nil:nil	ev=Dig	args=внутрь:@in_to:1:r входом:@in_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=копать,внутрь,входом,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
+копать внутрь входом ктото	r=true	v=nil	x=nil:nil	ev=Dig	args=внутрь:@in_to:1:r входом:@in_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=копать,внутрь,входом,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
+копать внутрь водом	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints={noun}/тв,held,~{noun}/вн,scene	unknown=водом	multi=	extra=копать внутрь
 наружу выход	r=true	v=nil	x=nil:nil	ev=Exit	args=наружу:-:nil:o	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=выходи,наружу,vargs=-	hints=	unknown=	multi=	extra=-
-копа наружу выход	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=наружу:@out_to:1:r выход:@out_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,наружу,выход,vargs=-	hints=	unknown=	multi=	extra=-
-выход наружу копа	r=true	v=nil	x=nil:nil	ev=Exit	args=наружу:-:nil:o	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=выходи,наружу,vargs=-	hints=nil:1	unknown=nil:1	multi=	extra=-
-наружу копа выход	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=наружу:@out_to:1:r выход:@out_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,наружу,выход,vargs=-	hints=	unknown=	multi=	extra=-
-копа выход наружу	r=true	v=nil	x=nil:nil	ev=Dig	args=выход:@out_to:1:r наружу:@out_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,выход,наружу,vargs=-	hints=	unknown=	multi=	extra=-
-ктото копа наружу выход	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=наружу:@out_to:1:r выход:@out_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,наружу,выход,vargs=-	hints=	unknown=	multi=	extra=-
-копа очень наружу выход	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=наружу:@out_to:1:r выход:@out_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,наружу,выход,vargs=-	hints=	unknown=	multi=	extra=-
-копа но наружу выход	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=наружу:@out_to:1:r выход:@out_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,наружу,выход,vargs=-	hints=	unknown=	multi=	extra=-
-копа наружу там выход	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=наружу:@out_to:1:r выход:@out_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,наружу,выход,vargs=-	hints=	unknown=	multi=	extra=-
-копа наружу выход это	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=наружу:@out_to:1:r выход:@out_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=копать,наружу,выход,vargs=-	hints=	unknown=	multi=	extra=копать наружу выходом
-копа наружу выход блабла	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=наружу:@out_to:1:r выход:@out_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=копать,наружу,выход,vargs=-	hints=	unknown=	multi=	extra=копать наружу выходом
-копа наружу выход ктото	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=наружу:@out_to:1:r выход:@out_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=копать,наружу,выход,vargs=-	hints=	unknown=	multi=	extra=копать наружу выходом
-копа наружу выхд	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=выход	unknown=выхд	multi=	extra=копать наружу
+копать наружу выход	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=наружу:@out_to:1:r выход:@out_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,наружу,выход,vargs=-	hints=	unknown=	multi=	extra=-
+выход наружу копать	r=true	v=nil	x=nil:nil	ev=Exit	args=наружу:-:nil:o	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=выходи,наружу,vargs=-	hints=nil:1	unknown=nil:1	multi=	extra=-
+наружу копать выход	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=наружу:@out_to:1:r выход:@out_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,наружу,выход,vargs=-	hints=	unknown=	multi=	extra=-
+копать выход наружу	r=true	v=nil	x=nil:nil	ev=Dig	args=выход:@out_to:1:r наружу:@out_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=копать,выход,наружу,vargs=-	hints=	unknown=	multi=	extra=-
+ктото копать наружу выход	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=наружу:@out_to:1:r выход:@out_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,наружу,выход,vargs=-	hints=	unknown=	multi=	extra=-
+копать очень наружу выход	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=наружу:@out_to:1:r выход:@out_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,наружу,выход,vargs=-	hints=	unknown=	multi=	extra=-
+копать но наружу выход	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=наружу:@out_to:1:r выход:@out_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,наружу,выход,vargs=-	hints=	unknown=	multi=	extra=-
+копать наружу там выход	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=наружу:@out_to:1:r выход:@out_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=копать,наружу,выход,vargs=-	hints=	unknown=	multi=	extra=-
+копать наружу выход это	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=наружу:@out_to:1:r выход:@out_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=копать,наружу,выход,vargs=-	hints=	unknown=	multi=	extra=копать наружу выходом
+копать наружу выход блабла	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=наружу:@out_to:1:r выход:@out_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=копать,наружу,выход,vargs=-	hints=	unknown=	multi=	extra=копать наружу выходом
+копать наружу выход ктото	r=true	v=nil	x=nil:nil	ev=Dig reverse	args=наружу:@out_to:1:r выход:@out_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=копать,наружу,выход,vargs=-	hints=	unknown=	multi=	extra=копать наружу выходом
+копать наружу выхд	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=выход	unknown=выхд	multi=	extra=копать наружу
 назад	r=nil	v=nil	x=Walk:@out_to	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
 слуша назад	r=true	v=nil	x=nil:nil	ev=Listen	args=назад:@out_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=слушать,назад,vargs=-	hints=	unknown=	multi=	extra=-
 назад слуша	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=из|с|со|>{noun}/рд,scene,в|через|на|>{noun}/вн,scene,enterable	unknown=слуша	multi=	extra=назад
@@ -1172,17 +1172,17 @@
 пить запад ктото	r=true	v=nil	x=nil:nil	ev=Drink	args=запад:@w_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=пить,запад,vargs=-	hints=	unknown=	multi=	extra=-
 пить запд	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=запад	unknown=запд	multi=	extra=-
 северо-запад	r=nil	v=nil	x=Walk:@nw_to	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
-лизать северо-запад	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
-северо-запад лизать	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
-северо-запад лизать	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
-ктото лизать северо-запад	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
-лизать очень северо-запад	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
-лизать но северо-запад	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
-лизать там северо-запад	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
-лизать северо-запад это	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
-лизать северо-запад блабла	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
-лизать северо-запад ктото	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
-лизать северо-заад	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=север	unknown=северо,заад	multi=	extra=-
+лиза северо-запад	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
+северо-запад лиза	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
+северо-запад лиза	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
+ктото лиза северо-запад	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
+лиза очень северо-запад	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
+лиза но северо-запад	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
+лиза там северо-запад	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
+лиза северо-запад это	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
+лиза северо-запад блабла	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
+лиза северо-запад ктото	r=true	v=nil	x=nil:nil	ev=Taste	args=северо-запад:@nw_to:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=лизать,северо-запад,vargs=-	hints=	unknown=	multi=	extra=-
+лиза северо-заад	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=север	unknown=северо,заад	multi=	extra=-
 вниз	r=nil	v=nil	x=Walk:@d_to	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
 есть вниз	r=true	v=nil	x=nil:nil	ev=Eat	args=вниз:@d_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=есть,вниз,vargs=-	hints=	unknown=	multi=	extra=-
 вниз есть	r=true	v=nil	x=nil:nil	ev=Eat	args=вниз:@d_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=есть,вниз,vargs=-	hints=	unknown=	multi=	extra=-

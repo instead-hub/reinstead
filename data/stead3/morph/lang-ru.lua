@@ -120,13 +120,30 @@ local toupper = {
   ["ё"] = "Ё",
 }
 
+-- Russian letters are 2-byte UTF-8 codepoints starting with 0xD0/0xD1.
+-- Map whole 2-byte sequences in one gsub instead of 33 per-letter gsubs.
+local cyr2 = "[" .. string.char(208) .. string.char(209) .. "]."
+local lower_map, upper_map = {}, {}
+for i = 0, 1 do
+  local b1 = string.char(208 + i)
+  for j = 0, 255 do
+    local ch = b1 .. string.char(j)
+    lower_map[ch] = ch
+    upper_map[ch] = ch
+  end
+end
+for lo, up in pairs(toupper) do
+  lower_map[up] = lo
+  upper_map[lo] = up
+end
+
 local function lower(str)
   if type(str) ~= 'string' then
     return str
   end
   str = str:lower()
-  for k, v in pairs(toupper) do
-    str = str:gsub(v, k)
+  if str:find(cyr2) then
+    str = str:gsub(cyr2, lower_map)
   end
   return str
 end
@@ -135,9 +152,9 @@ local function upper(str)
   if type(str) ~= 'string' then
     return str
   end
-  str = str:upper();
-  for k, v in pairs(toupper) do
-    str = str:gsub(k, v)
+  str = str:upper()
+  if str:find(cyr2) then
+    str = str:gsub(cyr2, upper_map)
   end
   return str
 end
@@ -187,7 +204,7 @@ local function norm(str)
   if type(str) ~= 'string' then
     return str
   end
-  if not lang.yo then
+  if not lang.yo and (str:find("ё", 1, true) or str:find("Ё", 1, true)) then
     str = str:gsub("ё", "е"):gsub("Ё", "Е")
   end
   return str
