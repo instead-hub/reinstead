@@ -4,6 +4,6 @@ include stdlib
 
 event Zap: obj
 
-verb Zap
+verb #Zap
   words = "зап/ать"
   patterns = ["* : Zap"]

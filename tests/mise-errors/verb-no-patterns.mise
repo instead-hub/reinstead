@@ -4,5 +4,5 @@ include stdlib
 
 obj box "коробка"
 
-verb Probe
+verb #Probe
   words = "пробовать"

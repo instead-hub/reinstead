@@ -11,7 +11,7 @@ event Assist
 
 room computer "компьютер"
 
-verb Assist
+verb #Assist
   target = computer
   words = "ассист/ировать"
   patterns = [": Assist"]

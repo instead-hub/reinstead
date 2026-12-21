@@ -129,11 +129,11 @@ class Parser:
                 return prog.items.append(self._parse_type(extend=True))
             if self.match("IDENT", "event"):
                 return prog.items.extend(self._parse_event(True, t.line))
-            self.match("IDENT", "verb")
+            self.eat("IDENT", "verb")
             return prog.items.append(self._parse_verb("extend", t.line))
         if kw == "remove":
             self.pos += 1
-            self.match("IDENT", "verb")
+            self.eat("IDENT", "verb")
             tag = self.eat("TAG").val
             target = self.sym() if self.match("IDENT", "for") else None
             self.eat_nl()
@@ -553,7 +553,7 @@ class Parser:
     # --- Verbs & Talk (`*` / `+` Choice Syntax) ---
 
     def _parse_verb(self, mode: str, line: int) -> VerbDecl:
-        name = self.eat("TAG").val if mode == "extend" else self.eat("IDENT").val
+        name = self.eat("TAG").val
         target = self.sym() if self.match("IDENT", "for") else None
         vd = VerbDecl(name=name, mode=mode, target=target, line=line)
         self.eat_nl()

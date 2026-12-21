@@ -18,7 +18,7 @@ fn lua_two() -> num
   lua
     return hidden_two
 
-verb Peg for sphere
+verb #Peg for sphere
   words = "покрут/ить"
   patterns = ["{noun}/вн : Peg"]
 

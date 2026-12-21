@@ -207,7 +207,7 @@ impl mp : FireAt
       "Немыслимо!"
     pass
 
-verb FireAt
+verb #FireAt
   words = "стреля/ть,стрельн/уть,целить/ся,застрели/ть,выстрел/ить"
   patterns = [
     "в {noun}/вн,scene : FireAt",
@@ -229,17 +229,17 @@ impl mp : Salute
       else
         say (w:Noun) ' не замечает этого.'
 
-verb Salute
+verb #Salute
   words = "поклони/ться,честь"
   patterns = ["{noun}/дт,scene : Salute"]
-verb Salute2
+verb #Salute2
   words = "мах/ать,помах/ать,помаш/и,маш/и"
   patterns = ["{noun}/дт,scene : Salute"]
 impl mp : Untie
   on Untie =
     "Ты не можешь развязать это."
 
-verb Untie
+verb #Untie
   words = "развяз/ать,отвяз/ать,освобод/ить"
   patterns = ["{noun}/вн,scene : Untie"]
 impl street

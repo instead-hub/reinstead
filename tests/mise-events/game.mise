@@ -10,10 +10,10 @@ fn text_of(t: str) -> str
 fn reply_text(s: obj, text: str) -> str
   return text
 
-verb Zap
+verb #Zap
   words = "зажиг/ать"
   patterns = ["{noun}/вн : Zap", "частота|канал : Zap"]
-verb Whisper
+verb #Whisper
   words = "шеп/тать,нашёптыв/ать"
   patterns = ["{noun}/дт * : Whisper"]
 impl pl

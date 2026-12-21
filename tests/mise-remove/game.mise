@@ -6,15 +6,15 @@ include stdlib
 
 event Zap: obj
 
-verb Zap
+verb #Zap
   words = "зажиг/ать"
   patterns = ["* : Zap"]
-verb Whisper
+verb #Whisper
   words = "шеп/тать"
   patterns = ["{noun}/дт * : Whisper"]
-remove #Zap
+remove verb #Zap
 
-remove #Wear
+remove verb #Wear
 
 room r "комната"
   before Zap =

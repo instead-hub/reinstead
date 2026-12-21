@@ -143,10 +143,10 @@ impl mp : Untangle
   on Untangle =
     "Что, распутать ЭТО?!"
 
-verb Untangle
+verb #Untangle
   words = "размот/ать,распут/ать"
   patterns = ["{noun}/вн : Untangle"]
-verb Touch2
+verb #Touch2
   words = "ласк/ать,чеса/ть,почес/ать,почеш/и,чеши/"
   patterns = ["{noun}/вн : Touch"]
 impl Drawing_Room

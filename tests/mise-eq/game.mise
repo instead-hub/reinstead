@@ -38,7 +38,7 @@ obj box "коробка" : scenery
     else
       say "мимо"
 
-verb Probe
+verb #Probe
   tag = #Probe
   words = "пробовать"
   prio = 7

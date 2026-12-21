@@ -145,7 +145,7 @@ obj casket "шкатулка" : lockable, locked
   with_key = key
   capacity = 2
 
-verb Probe
+verb #Probe
   tag = #Probe
   words = "пробовать"
   prio = 10

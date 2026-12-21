@@ -461,7 +461,7 @@ mise: unknown field 'kkz' (use __kkz for dynamic values)      (* получат�
 - `type verb` объявлен в `core.mise` (`#Answer`, `#Exam`, `#Walk`, …).
   Английские теги движка (`#Enter`, `#Sit`, `#Put`, `#Remove`, `#Transfer`,
   `#Lie`) добавляет `stdlib-en.mise` через `extend type verb = [...]`;
-- каждый `verb Tag` (и `tag = #Tag`) в игре автоматически добавляет `#Tag` в
+- каждый `verb #Tag` (и `tag = #Tag`) в игре автоматически добавляет `#Tag` в
   `type verb`, так что свои глаголы типизированы так же, как движковые;
 - поля `hint_verbs` и `hint_verbs_only` у `class obj` объявлены как
   `tbl[verb]`, поэтому `hint_verbs = [#Exam, #Walk]` проверяется, а
@@ -608,7 +608,7 @@ false`). Арность сверяется с объявлением.
 | `class X` объявленный кусками (поля и трейты отдельно)                  | куски сливаются до проверки типов в один `Class { … }`                     |
 | `impl X` выше `X`                                                       | все `impl` эмиттятся последними                                            |
 | `verb … for X` выше `X`                                                 | глаголы идут после объектов                                                |
-| `extend verb #Tag` / `remove verb #Tag` выше `verb Tag`                 | внутри группы глаголов: `verb`, затем `extend`, затем `remove`             |
+| `extend verb #Tag` / `remove verb #Tag` выше `verb #Tag`                 | внутри группы глаголов: `verb`, затем `extend`, затем `remove`             |
 | ссылки на объекты в полях (`found_in`, `n_to`, `scope`, …)              | не важны: в файле лежат имена, объекты разрешаются при загрузке            |
 | `event`, `type`, `entry`, `extern`, `extend event`                      | собираются первым проходом                                                 |
 | `-> label` в `talk` (метка ниже)                                        | не важен                                                                   |
@@ -933,7 +933,7 @@ handler_body ::= value                               (* before Take = "Нель�
    Глаголы
    ===================================================================== *)
 
-verb_decl   ::= "verb" IDENT [ "for" SYMBOL ] INDENT { verb_member NEWLINE } DEDENT
+verb_decl   ::= "verb" TAG [ "for" SYMBOL ] INDENT { verb_member NEWLINE } DEDENT
               | "extend" "verb" TAG [ "for" SYMBOL ] INDENT { verb_member NEWLINE } DEDENT
               | "remove" "verb" TAG [ "for" SYMBOL ]
 

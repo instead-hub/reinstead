@@ -399,7 +399,7 @@ def _clashes_enum(decl: CallableDecl) -> bool:
     return isinstance(decl, FnDecl) or all(types.is_optional(pt) for _pn, pt in decl.params)
 
 def _verb_tag(item: VerbDecl) -> str:
-    return item.tag if item.tag is not None else (item.name if item.name.startswith("#") else f"#{item.name}")
+    return item.tag if item.tag is not None else item.name
 
 
 def _verb_pat_sig(pat: str, obj_type: Type) -> Optional[Tuple[str, List[Type], bool]]:
@@ -519,7 +519,7 @@ def _collect_declarations(ctx: Context, prog: Program) -> Dict[str, List[Type]]:
                 case EntryDecl():
                     ctx.entries[item.name] = list(item.params)
                 case VerbDecl() if item.mode == "verb":
-                    tag = _verb_tag(item) or f"#{item.name}"
+                    tag = _verb_tag(item) or item.name
                     ctx.verb_tags.add(tag)
                     if "verb" in ctx.enums:
                         ctx.enums["verb"][0].add(tag)
@@ -649,7 +649,7 @@ def _resolve_verb_events(ctx: Context, prog: Program, base_evs: Dict[str, List[T
         if item.mode == "verb" and not item.patterns:
             raise attach_item_src(
                 ctx, item,
-                Error(f"verb {item.name}: no patterns — the engine needs at least one "
+                Error(f"verb {item.name.lstrip('#')}: no patterns — the engine needs at least one "
                       f"(write `patterns = [\"{{noun}}/вн : {item.name.lstrip('#')}\"]`)",
                       item.line),
             )
@@ -794,12 +794,12 @@ def _collect_fields_and_refs(ctx: Context, prog: Program):
                     )
                 case VerbDecl() as vd:
                     if vd.mode == "extend":
-                        tag = _verb_tag(vd) or f"#{vd.name}"
+                        tag = _verb_tag(vd) or vd.name
                         base = tag.lstrip("#")
                         known_verbs = ctx.enums.get("verb", (set(), False))[0]
                         if base not in ctx.event_names and tag not in ctx.verb_tags and tag not in known_verbs:
                             raise Error(f"extend verb {tag}: unknown verb "
-                                        f"(declare it with `verb {base}` first)", vd.line)
+                                        f"(declare it with `verb {tag}` first)", vd.line)
                     if vd.target and not known_target(ctx, vd.target):
                         raise Error(f"verb {vd.name.split('#')[-1]}: unknown target {vd.target!r}",
                                     vd.line)

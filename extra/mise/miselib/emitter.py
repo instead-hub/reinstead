@@ -381,7 +381,7 @@ class Emitter:
         if v.mode == "remove":
             return f"VerbRemove('{v.name}', {t})" if t else f"VerbRemove '{v.name}'"
         its = []
-        tag = (f"#{v.name}" if v.tag is None else v.tag) if v.mode == "verb" else v.name
+        tag = v.tag if v.tag is not None else v.name
         if tag:
             its.append(lua_str(tag))
         if v.words:
