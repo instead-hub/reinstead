@@ -1508,9 +1508,10 @@ function mp:compl_ctx_poss()
   end
   ctx = ctx[top]
   local _, pre = self:compl_ctx()
+  local npre = self:norm(pre)
   for _, v in ipairs(ctx) do
     if self:__startswith(v.word, pre) or
-      self:__startswith(self:norm(v.word), pre) then
+      self:__startswith(self:norm(v.word), npre) then
       table.insert(res, v)
     end
   end
