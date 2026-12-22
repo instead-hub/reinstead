@@ -11,6 +11,17 @@ global
 fn знакомы(s: obj) -> bool
   return met
 
+# True, когда у этой фразы не осталось других видимых соседей
+# (для `[others_empty s]`/`when = others_empty s`).
+fn others_empty(s: obj) -> bool
+  local w = where s
+  if w
+    for o of w.obj
+      if o != s and not disabled o and not closed o
+        return false
+    return true
+  return false
+
 fn ask_text(s: obj) -> str
   return 'Вопрос от fn?'
 

@@ -53,6 +53,19 @@ fn.знакомы = function(s)
   return met
 end
 
+fn.others_empty = function(s)
+  local w = where(s)
+  if w then
+    for __, o in ipairs(w.obj) do
+      if o ~= s and not disabled(o) and not closed(o) then
+        return false
+      end
+    end
+    return true
+  end
+  return false
+end
+
 fn.ask_text = function(s)
   return "Вопрос от fn?"
 end
