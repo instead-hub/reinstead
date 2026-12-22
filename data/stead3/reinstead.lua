@@ -97,11 +97,14 @@ std.mod_start(function()
 				pn(fmt.b(self.prompt .. inp))
 				return true
 			end
-			if std.here():has'cutscene' then
+			if std.cmd[1] == 'look' and game:time() == 0 then
 				return false
 			end
-			-- nil -- to show mp:correct()
+			if std.here():has'cutscene' or std.here():has 'noprompt' then
+				return false
+			end
 			-- false -- do not show mp:correct()
+			return true
 		end)
 		mp.autocompl = false
 		mp.autohelp = false
