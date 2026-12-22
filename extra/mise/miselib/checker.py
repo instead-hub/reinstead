@@ -9,6 +9,7 @@ from .ast_nodes import (
     MatchStmt, Program, Prop, ReturnStmt, SayStmt, Stmt, Sym, TalkChoice,
     TalkDecl, UnaryOp, VarDecl, VerbDecl, WhileStmt,
 )
+from .names import EVENT_ARG, SELF, handler_arg_name
 from .narrow import narrow, returns_all
 from .symbols import (
     BOOL, CONCAT, EVENT, HANDLER_VALUE, KINDS, NUM, PRINTABLE, READONLY_FIELDS,
@@ -20,7 +21,6 @@ from .symbols import (
 )
 from .types import ANY, NIL, Fn, Name, Ref, Tbl, Type, opt, parts, union, without_nil
 
-HANDLER_PARAMS = ("s", "w", "wh", "w2", "w3")
 CHOICE_FIELDS = ("ask", "reply", "act", "onempty")
 
 
@@ -65,7 +65,7 @@ def _owner_of(ctx: Context, target: FieldAccess, base_t: Type,
               owner: Optional[str]) -> Optional[str]:
     if isinstance(target.obj, Sym):
         n = target.obj.name
-        if n == "s" and owner:
+        if n == SELF and owner:
             return owner
         if n in ctx.objects:
             return n if (n in ctx.fields or ctx.objects[n] == "class") else ctx.objects[n]
@@ -699,7 +699,7 @@ def _typecheck_fn_body(ctx: Context, item: FnDecl):
     env = {pn: pt for pn, pt in item.params if pn != "_"}
     if item.variadic is not None:
         env["..."] = item.variadic
-    first_t = item.params[0][1] if (item.params and item.params[0][0] == "s") else None
+    first_t = item.params[0][1] if (item.params and item.params[0][0] == SELF) else None
     owner = first_t.name if (isinstance(first_t, Name) and first_t.name in ctx.classes) else None
     rets: List[Type] = []
     _check_stmts(ctx, item.body, env, owner, rets, fn_decl=item if item.ret_types else None)
@@ -757,7 +757,7 @@ def _prop_body_env(ctx: Context, p: Prop) -> Dict[str, Type]:
     one = types.fn_of(p.typ) if p.typ is not None else None
     env = {(names[i] if i < len(names) and names[i] else f"_{i}"): t
            for i, t in enumerate(one.params if one else ())}
-    env.setdefault("s", Name(root_class(ctx)))
+    env.setdefault(SELF, Name(root_class(ctx)))
     for pn in p.params or ():
         if pn != "_":
             env.setdefault(pn, ANY)
@@ -785,21 +785,22 @@ def _handler_event_args(ctx: Context, h: Handler) -> List[Type]:
 def _handler_params(ctx: Context, owner: Optional[str], kind: str, h: Handler
                     ) -> Tuple[List[Tuple[str, Type]], Dict[int, str]]:
     self_t = Name(kind if (kind in ctx.classes or kind in ctx.objects) else root_class(ctx))
-    params: List[Tuple[str, Type]] = [("s", self_t)]
+    params: List[Tuple[str, Type]] = [(SELF, self_t)]
     room_like = inherits(ctx, kind, room_root(ctx)) or owner in ("game", "mp", None)
     if any(ev in ("Any", "Default") for ev in h.events):
-        params += [("ev", EVENT), ("w", Name(root_class(ctx))), ("wh", Name(root_class(ctx)))]
-        names = ("w", "wh", "w2", "w3")
+        params += [(EVENT_ARG, EVENT), (handler_arg_name(0), Name(root_class(ctx))),
+                   (handler_arg_name(1), Name(root_class(ctx)))]
+        names = [handler_arg_name(i) for i in range(4)]
         return params, ({i: names[i - 1] for i in range(1, len(names) + 1)}
                         if not room_like else {i: names[i] for i in range(len(names))})
     sigs = _handler_event_args(ctx, h)
     acted = bool(sigs) and any(ev in ctx.event_acted for ev in h.events)
     arg_names: Dict[int, str] = {}
     if acted and room_like:
-        params.append(("w", Name(root_class(ctx))))
-        arg_names[0] = "w"
+        params.append((handler_arg_name(0), Name(root_class(ctx))))
+        arg_names[0] = handler_arg_name(0)
     for i, st in enumerate(sigs[1:] if acted else sigs, start=1 if acted else 0):
-        name = HANDLER_PARAMS[len(params)]
+        name = handler_arg_name(len(params) - 1)
         params.append((name, st))
         arg_names[i] = name
     if h.params is not None:
@@ -841,7 +842,7 @@ def _check_entity(ctx: Context, ent: EntityDecl):
                         raise TypeCheckError(f"{where}: return {t}, declared returns "
                                              f"{', '.join(str(w) for w in want)}", p.line)
             else:
-                _check_callable_part(ctx, p.value, {"s": Name(root_class(ctx))}, owner, p.typ, where, p.line)
+                _check_callable_part(ctx, p.value, {SELF: Name(root_class(ctx))}, owner, p.typ, where, p.line)
             if p.emit and p.value is not None:
                 _check_emit(where, p.emit, p.value, p.line)
         except Error as e:
@@ -866,7 +867,7 @@ def _check_entity(ctx: Context, ent: EntityDecl):
 
 
 def _check_talk(ctx: Context, td: TalkDecl):
-    env = {"s": Name("talk")}
+    env = {SELF: Name("talk")}
     no_duplicates((p.name for p in td.props), f"talk {td.name}: field", td.line)
     labels = [ln for ln, _say, _ch in td.labels]
     for ln in labels:
@@ -921,7 +922,7 @@ def check_program(prog: Program) -> Context:
                     where = f"verb {item.name.split('#')[-1]}: hint"
                     want = Fn((Name(root_class(ctx)),), (STR,)) \
                         if not isinstance(item.hint, Expr) else HANDLER_VALUE
-                    _check_callable_part(ctx, item.hint, {"s": Name(root_class(ctx))},
+                    _check_callable_part(ctx, item.hint, {SELF: Name(root_class(ctx))},
                                          None, want, where, item.line)
                 case VarDecl():
                     for vn, vt, ve, _vl in item.items:

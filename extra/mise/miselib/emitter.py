@@ -9,6 +9,7 @@ from .ast_nodes import (
     TalkDecl, UnaryOp, VarDecl, VerbDecl, WhileStmt,
 )
 from .lexer import lua_lines
+from .names import SELF
 from .symbols import Context
 
 MATCH_TMP = "__match"
@@ -317,7 +318,7 @@ class Emitter:
         return "nil"
 
     def _prop_prms(self, p: Prop) -> str:
-        return ", ".join(_bind(n) for n in p.params) if p.params else "s"
+        return ", ".join(_bind(n) for n in p.params) if p.params else SELF
 
     def _prop_scalar(self, e: Expr) -> str:
         if isinstance(e, Sym):
@@ -333,9 +334,7 @@ class Emitter:
         pad, pfx = " " * ind, ("" if h.phase == "on" else h.phase + "_")
         joined = ",".join(h.events)
         key = f'["{pfx}{joined}"]' if len(h.events) > 1 else f"{pfx}{joined}"
-        is_any = any(ev in ("Any", "Default") for ev in h.events)
-        prms = ", ".join(_bind(n) for n in h.params) if h.params is not None \
-            else ("s, ev, w, wh" if is_any else "s, w, wh")
+        prms = ", ".join(_bind(n) for n in h.params)
         if h.body == "pass":
             return key, f"function({prms}) return false end"
         if h.body == "stop":
@@ -390,7 +389,7 @@ class Emitter:
         if v.prio is not None:
             its.append(f"prio = {v.prio}")
         if v.hint is not None:
-            _, fn = self._handler_pair(Handler(phase="on", events=["hint"], params=["s"], body=v.hint))
+            _, fn = self._handler_pair(Handler(phase="on", events=["hint"], params=[SELF], body=v.hint))
             its.append(f"hint = {fn}")
         if v.mode == "verb" and v.target == "mp":
             return f"MetaVerb {{ {', '.join(its)} }}"
@@ -424,7 +423,7 @@ class Emitter:
         if isinstance(v, Lit) and v.kind == "str":
             return f"{pad}{lua_str(v.val)};"
         if isinstance(v, list):
-            return f"{pad}{self._func('s', v, ind)};"
+            return f"{pad}{self._func(SELF, v, ind)};"
         return f"{pad}{self._expr(v)};"
 
     def _talk_choice(self, c: TalkChoice, ind: int) -> str:
@@ -443,14 +442,14 @@ class Emitter:
                 if isinstance(c.reply, (Lit, InterpStr)):
                     act.append(self._p_call(c.reply, "p"))
                 elif isinstance(c.reply, FnRef):
-                    act.append(f"std.p({self._fnref(c.reply.name)}(s))")
+                    act.append(f"std.p({self._fnref(c.reply.name)}({SELF}))")
                 elif isinstance(c.reply, list):
                     act.append(self._stmts(c.reply))
                 if isinstance(c.act, FnRef):
-                    act.append(f"{self._fnref(c.act.name)}(s)")
+                    act.append(f"{self._fnref(c.act.name)}({SELF})")
                 elif isinstance(c.act, list):
                     act.append(self._stmts(c.act))
-                its.append(f"{ipad}function(s)\n{_ind(chr(10).join(act), ind + 4)}\n{ipad}end;")
+                its.append(f"{ipad}function({SELF})\n{_ind(chr(10).join(act), ind + 4)}\n{ipad}end;")
         its.extend(self._talk_choice(sub, ind + 2) for sub in c.children)
         if c.onempty is not None:
             its.append(f"{ipad}onempty = {self._talk_val(c.onempty, 0).strip().rstrip(';')};")
@@ -463,9 +462,9 @@ class Emitter:
             if isinstance(c.cond, FnRef):
                 its.append(f"{ipad}cond = {self._fnref(c.cond.name)};")
             elif isinstance(c.cond, list):
-                its.append(f"{ipad}cond = {self._func('s', c.cond, ind + 2)};")
+                its.append(f"{ipad}cond = {self._func(SELF, c.cond, ind + 2)};")
             else:
-                its.append(f"{ipad}cond = function(s) return {self._expr(c.cond)} end;")
+                its.append(f"{ipad}cond = function({SELF}) return {self._expr(c.cond)} end;")
         its.append(f"{pad}}};")
         return "\n".join(its)
 

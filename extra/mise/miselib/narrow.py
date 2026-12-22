@@ -5,7 +5,8 @@ from .ast_nodes import (
     Bind, BinOp, DictLit, Expr, IfStmt, InOp, InterpStr, ListLit, Lit,
     MatchStmt, ReturnStmt, Stmt, Sym, UnaryOp,
 )
-from .symbols import CURRENT_EVENT, EVENT, Context, lit_type
+from .names import CURRENT_EVENT
+from .symbols import EVENT, Context, lit_type
 from .types import ANY, NIL, Type, is_optional, union, without_nil
 
 

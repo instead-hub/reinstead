@@ -2,6 +2,7 @@
 from typing import Any, List, Optional, Tuple
 from .ast_nodes import *
 from .lexer import Token, tokenize
+from .names import SELF
 from .types import ANY, Fn, Name, Ref, Tbl, Type, opt, union
 
 PHASES = frozenset({"on", "before", "after", "post", "life"})
@@ -258,7 +259,7 @@ class Parser:
             if self.match("OP", ":"):
                 pt: Any = self._parse_type_str(single=True)
             else:
-                pt = (Name("obj") if (default_s and pn == "s") else ANY) if typed else None
+                pt = (Name("obj") if (default_s and pn == SELF) else ANY) if typed else None
             params.append((pn, pt))
             if not self.match("OP", ","):
                 break

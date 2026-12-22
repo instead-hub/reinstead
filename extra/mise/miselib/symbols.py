@@ -18,7 +18,6 @@ STR, NUM, BOOL, EVENT = Name("str"), Name("num"), Name("bool"), Name("event")
 TBL = Tbl(None)
 
 _SLOT_OBJ_RE = re.compile(r"\{(?:noun|noun_obj|compass\w*)\}")
-CURRENT_EVENT = frozenset({"ev", "event"})
 READONLY_FIELDS = frozenset({"nam"})
 BUILTIN_TARGETS = frozenset({"game", "pl", "mp", "player"})
 PRIMITIVES = frozenset({"str", "num", "bool", "any", "event", "tbl", "nil", "ref"})
