@@ -585,6 +585,8 @@ class Parser:
     def _parse_talk(self) -> TalkDecl:
         line = self.eat("IDENT", "talk").line
         td = TalkDecl(name=self.sym(), line=line)
+        if self.match("IDENT", "only"):
+            td.only = True
         self.eat_nl()
         self.eat("INDENT")
         while not self.at("DEDENT") and not self.at("EOF"):
@@ -597,6 +599,7 @@ class Parser:
             elif t.val == "label":
                 self.pos += 1
                 lname = self.eat("IDENT").val
+                lonly = bool(self.match("IDENT", "only"))
                 self.eat_nl()
                 self.eat("INDENT")
                 lsay, lchoices = None, []
@@ -605,16 +608,24 @@ class Parser:
                         lchoices.append(self._parse_choice())
                     elif self.match("IDENT", "say"):
                         lsay = self._parse_handler_body()
+                    elif self.cur().val == "only":
+                        raise Error(f"talk {td.name}: label {lname}: `only` goes on the "
+                                    f"label line (`label {lname} only`), not in the body",
+                                    self.cur().line, self.src)
                     else:
                         raise Error(f"unexpected item {self.cur().val!r} in talk label "
                                     f"(expected `say = …` or a `*`/`+` choice)",
                                     self.cur().line, self.src)
                 self.eat("DEDENT")
-                td.labels.append((lname, lsay, lchoices))
+                td.labels.append((lname, lsay, lchoices, lonly))
             elif t.kind == "OP" and t.val in ("*", "+"):
                 td.choices.append(self._parse_choice())
             else:
                 pn = self.eat_name().val
+                if pn == "only":
+                    raise Error(f"talk {td.name}: `only` goes on the talk line "
+                                f"(`talk {td.name} only`), not in the body",
+                                t.line, self.src)
                 self.eat("OP", "=")
                 td.props.append(Prop(name=pn, value=self.parse_expr(), line=t.line))
                 self.eat_nl()

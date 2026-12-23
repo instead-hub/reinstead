@@ -869,7 +869,7 @@ def _check_entity(ctx: Context, ent: EntityDecl):
 def _check_talk(ctx: Context, td: TalkDecl):
     env = {SELF: Name("talk")}
     no_duplicates((p.name for p in td.props), f"talk {td.name}: field", td.line)
-    labels = [ln for ln, _say, _ch in td.labels]
+    labels = [ln for ln, _say, _ch, _only in td.labels]
     for ln in labels:
         if labels.count(ln) > 1:
             raise Error(f"talk {td.name}: duplicate label {ln!r}", td.line)
@@ -890,7 +890,7 @@ def _check_talk(ctx: Context, td: TalkDecl):
     _check_callable_part(ctx, td.intro, env, td.name, None, "", td.line)
     for c in td.choices:
         chk_choice(c)
-    for _ln, lsay, lcs in td.labels:
+    for _ln, lsay, lcs, _only in td.labels:
         _check_callable_part(ctx, lsay, env, td.name, None, "", td.line)
         for c in lcs:
             chk_choice(c)

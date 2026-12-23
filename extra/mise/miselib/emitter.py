@@ -401,15 +401,19 @@ class Emitter:
         lines.extend(f"  {p.name} = {self._prop_val(p)};" for p in td.props)
         phrs = ([self._talk_val(td.intro, 4)] if td.intro is not None else []) \
             + [self._talk_choice(c, 4) for c in td.choices]
+        if td.only:
+            phrs.append("    only = true;")
         lines.append("  phr = {\n" + "\n".join(phrs) + "\n  };")
         if td.labels:
             lbls = []
-            for lname, lsay, lcs in td.labels:
+            for lname, lsay, lcs, lonly in td.labels:
                 tag = lname if lname.startswith("#") else f"#{lname}"
                 its = ["    {", f"      '{tag}';"]
                 if lsay is not None:
                     its.append(self._talk_val(lsay, 6))
                 its.extend(self._talk_choice(c, 6) for c in lcs)
+                if lonly:
+                    its.append("      only = true;")
                 its.append("    };")
                 lbls.append("\n".join(its))
             lines.append("  obj = {\n" + "\n".join(lbls) + "\n  };")

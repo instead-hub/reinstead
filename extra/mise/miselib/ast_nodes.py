@@ -285,7 +285,8 @@ class TalkDecl:
     intro: Any = None
     props: List[Prop] = field(default_factory=list)
     choices: List[TalkChoice] = field(default_factory=list)
-    labels: List[Tuple[str, Any, List[TalkChoice]]] = field(default_factory=list)
+    labels: List[Tuple[str, Any, List[TalkChoice], bool]] = field(default_factory=list)
+    only: bool = False
     line: int = 0
     src: str = ""
 

@@ -510,6 +510,10 @@ mise: unknown field 'kkz' (use __kkz for dynamic values)      (* получат�
 - тело-блок поля сверяется по типу возврата функциональной альтернативы
   (`ask =` + `return 5` → `expected str`);
 - `-> label` должен указывать на объявленную метку; метки не дублируются;
+- `only` после имени `talk`/`label` ставит флаг `only` на корневую фразу
+  talk/фразу метки: движок закрывает всех соседей, кроме `always`, при выборе
+  любого ребёнка этой фразы (флаг ветки `*`/`+` `only` действует так же на её
+  подветки);
 - условие (`[expr]`/`when = …`) — проверка истинности, как `if`.
 
 **Обработчики**
@@ -953,10 +957,10 @@ verb_member ::= "words" "=" (STRING | list)
    Диалоги (talk)
    ===================================================================== *)
 
-talk_decl   ::= "talk" SYMBOL INDENT { talk_item NEWLINE } DEDENT
+talk_decl   ::= "talk" SYMBOL [ "only" ] INDENT { talk_item NEWLINE } DEDENT
 
 talk_item   ::= "intro" "=" handler_body
-              | "label" IDENT INDENT { ( "say" "=" handler_body | choice_decl ) NEWLINE } DEDENT
+              | "label" IDENT [ "only" ] INDENT { ( "say" "=" handler_body | choice_decl ) NEWLINE } DEDENT
               | choice_decl
               | IDENT "=" expr                       (* произвольное поле talk-объекта *)
 
