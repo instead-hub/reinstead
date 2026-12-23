@@ -114,7 +114,6 @@ class choice
   act: fn(s: obj)                   # the action after the reply
   onempty: fn(s: obj) -> str        # no selectable sub-choice: dlg.lua calls it
   next: str                         # a tag: `-> label`
-  hidden: bool
   only: bool
   always: bool
 

@@ -276,7 +276,7 @@ class TalkChoice:
     onempty: Any = None
     children: List["TalkChoice"] = field(default_factory=list)
     next_label: Optional[str] = None
-    flags: List[str] = field(default_factory=list)   # "always", "hidden", "only"
+    flags: List[str] = field(default_factory=list)   # "always", "only"
     line: int = 0
 
 @dataclass

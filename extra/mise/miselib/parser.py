@@ -629,14 +629,14 @@ class Parser:
             self.eat("OP", "]")
         c.ask = FnRef(line=mtok.line, name=self.eat("IDENT").val) if self.match("OP", "&") else self._parse_str_tok()
         while not self.at("NEWLINE") and not self.at("EOF"):
-            if self.cur().val in ("hidden", "only", "always"):
+            if self.cur().val in ("only", "always"):
                 c.flags.append(self.eat("IDENT").val)
             elif self.match("OP", "->"):
                 c.next_label = self.eat("IDENT").val
             else:
                 t = self.cur()
                 raise Error(f"talk choice: unexpected {t.val!r} after the question "
-                            f"(only `hidden`, `only`, `always` or `-> label` may follow)",
+                            f"(only `only`, `always` or `-> label` may follow)",
                             t.line, self.src)
         self.eat_nl()
         if self.match("INDENT"):

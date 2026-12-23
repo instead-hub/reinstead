@@ -241,7 +241,7 @@ mm["s"] = "x"      # → mp.multi["s"] = "x"
 | `act` | `fn(s: obj)` | действие после реплики |
 | `onempty` | `fn(s: obj) -> str` | движок зовёт, когда у ветки нет доступных подветок (`dlg.lua`) |
 | `next` | `str` | метка `-> label` |
-| `hidden`, `only`, `always` | `bool` | флаги ветки |
+| `only`, `always` | `bool` | флаги ветки |
 
 Эмиттер переводит их в поля движка: `ask` → `phr.dsc`, `reply`+`act` → `phr.act`,
 `onempty` → `phr.onempty`. `class talk(room) = dlg` объявляет `phr`/`obj`, а `s`

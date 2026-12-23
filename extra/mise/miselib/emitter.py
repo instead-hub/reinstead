@@ -453,7 +453,7 @@ class Emitter:
         its.extend(self._talk_choice(sub, ind + 2) for sub in c.children)
         if c.onempty is not None:
             its.append(f"{ipad}onempty = {self._talk_val(c.onempty, 0).strip().rstrip(';')};")
-        for f in ("always", "hidden", "only"):
+        for f in ("always", "only"):
             if f in c.flags:
                 its.append(f"{ipad}{f} = true;")
         if c.next_label:

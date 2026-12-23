@@ -152,14 +152,6 @@ dlg {
         end;
       };
       {
-        "Секретный вариант";
-        function(s)
-          std.p "-- Тс-с-с."
-          q1 = q1 + (10)
-        end;
-        hidden = true;
-      };
-      {
         "Только один раз";
         only = true;
         next = '#финал';
@@ -222,7 +214,6 @@ end;
       function(s)
         std.p "-- Да."
       end;
-      hidden = true;
       cond = function(s)
         fn.знакомы(s)
       end;
