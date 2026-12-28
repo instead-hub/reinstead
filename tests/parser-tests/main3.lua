@@ -21,7 +21,7 @@ room {
 	nam = 'main';
 	word = -"зал/мр";
 	dsc = 'Тестовая комната.';
-	obj = { 'stone', 'box', 'key1', 'key2', 'redcrystal', 'bluecrystal' };
+	obj = { 'stone', 'box', 'key1', 'key2', 'redcrystal', 'bluecrystal', 'cabledock', 'obrezok' };
 }
 
 obj {
@@ -53,6 +53,28 @@ obj {
 	nam = 'bluecrystal';
 	-"синий кристалл,кристалл";
 	dsc = 'Синий кристалл.';
+}
+
+-- open container with scope: its content is both a container item and in
+-- scope, so mp:nouns() lists it twice; the duplicate must not hide other
+-- candidates of a different name (see bare noun test below)
+obj {
+	nam = 'cabledock';
+	-"бухта";
+	scope = 'cable';
+	obj = { 'cable' };
+}:attr 'container,open,static'
+
+obj {
+	nam = 'cable';
+	-"аварийный кабель,кабель";
+	dsc = 'Аварийный кабель.';
+}
+
+obj {
+	nam = 'obrezok';
+	-"кусок кабеля,обрезок кабеля,кабель";
+	dsc = 'Кусок кабеля.';
 }
 
 obj {
@@ -153,6 +175,11 @@ local function test_parse()
 	local r4, v4 = parse "взять кристалл"
 	ok("взять кристалл -> MULTIPLE", r4 == false and v4 == 'MULTIPLE', v4)
 	ok("в MULTIPLE оба кристалла", #(mp.multi or {}) == 2, #(mp.multi or {}))
+
+	-- bare noun with two different-name candidates (one duplicated via scope)
+	local r5, v5 = parse "кабель"
+	ok("кабель без глагола -> MULTIPLE", r5 == false and v5 == 'MULTIPLE', v5)
+	ok("в MULTIPLE оба кабеля", #(mp.multi or {}) == 2, #(mp.multi or {}))
 
 	-- pronoun + extra words: the prefix hint is still produced
 	mp.first_it = stone

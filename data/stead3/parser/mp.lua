@@ -2664,16 +2664,19 @@ function mp:lookup_noun(w, lev)
   if #res == 0 then
     return res
   end
-  local uniq = {}
+  local uniq, seen_ob = {}, {}
   local same
   local res2 = {}
   for _, v in ipairs(res) do
-    local t = v.ob:noun(v.alias)
-    if not uniq[t] then
-      uniq[t] = true
-      table.insert(res2, v)
-    else
-      same = true
+    if not seen_ob[v.ob] then
+      seen_ob[v.ob] = true
+      local t = v.ob:noun(v.alias)
+      if not uniq[t] then
+        uniq[t] = true
+        table.insert(res2, v)
+      else
+        same = true
+      end
     end
   end
   res = res2
