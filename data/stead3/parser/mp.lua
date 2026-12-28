@@ -1580,7 +1580,9 @@ function mp:compl(str)
     end
   end
   table.sort(ret, function(a, b)
-         return a.word < b.word
+    a = a.word:match("^%d+$") and string.format("%03d", a.word) or a.word
+    b = b.word:match("^%d+$") and string.format("%03d", b.word) or b.word
+    return a < b
   end)
   collectgarbage("restart")
   return ret, eol, vargs
