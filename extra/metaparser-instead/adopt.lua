@@ -16,4 +16,5 @@ function instead:onevent(ev)
     resize(tonumber(theme.get 'scr.w'), tonumber(theme.get 'scr.h'))
     return std.nop()
   end
+  return nil, false
 end
