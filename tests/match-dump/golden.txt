@@ -2020,6 +2020,18 @@
 парсер глаголы блабла	r=true	v=nil	x=nil:nil	ev=MetaVerbs	args=глаголы:-:nil:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=парсер,глаголы,vargs=-	hints=nil:1	unknown=nil:1	multi=	extra=-
 парсер глаголы ктото	r=true	v=nil	x=nil:nil	ev=MetaVerbs	args=глаголы:-:nil:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=парсер,глаголы,vargs=-	hints=nil:1	unknown=nil:1	multi=	extra=-
 парсер глаглы	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=глаголы	unknown=глаглы	multi=	extra=-
+лицензия	r=false	v=UNKNOWN_VERB	x=nil:nil	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
+парсер лицензия	r=true	v=nil	x=nil:nil	ev=MetaLicense	args=лицензия:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=парсер,лицензия,vargs=-	hints=	unknown=	multi=	extra=-
+лицензия парсер	r=true	v=nil	x=nil:nil	ev=MetaLicense	args=лицензия:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=парсер,лицензия,vargs=-	hints=	unknown=	multi=	extra=-
+лицензия парсер	r=true	v=nil	x=nil:nil	ev=MetaLicense	args=лицензия:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=парсер,лицензия,vargs=-	hints=	unknown=	multi=	extra=-
+ктото парсер лицензия	r=true	v=nil	x=nil:nil	ev=MetaLicense	args=лицензия:-:nil:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=парсер,лицензия,vargs=-	hints=nil:1	unknown=nil:1	multi=	extra=-
+парсер очень лицензия	r=true	v=nil	x=nil:nil	ev=MetaLicense	args=лицензия:-:nil:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=парсер,лицензия,vargs=-	hints=nil:1	unknown=nil:1	multi=	extra=-
+парсер но лицензия	r=true	v=nil	x=nil:nil	ev=MetaLicense	args=лицензия:-:nil:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=парсер,лицензия,vargs=-	hints=nil:1	unknown=nil:1	multi=	extra=-
+парсер там лицензия	r=true	v=nil	x=nil:nil	ev=MetaLicense	args=лицензия:-:nil:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=парсер,лицензия,vargs=-	hints=nil:1	unknown=nil:1	multi=	extra=-
+парсер лицензия это	r=true	v=nil	x=nil:nil	ev=MetaLicense	args=лицензия:-:nil:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=парсер,лицензия,vargs=-	hints=nil:1	unknown=nil:1	multi=	extra=-
+парсер лицензия блабла	r=true	v=nil	x=nil:nil	ev=MetaLicense	args=лицензия:-:nil:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=парсер,лицензия,vargs=-	hints=nil:1	unknown=nil:1	multi=	extra=-
+парсер лицензия ктото	r=true	v=nil	x=nil:nil	ev=MetaLicense	args=лицензия:-:nil:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=парсер,лицензия,vargs=-	hints=nil:1	unknown=nil:1	multi=	extra=-
+парсер лицензя	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=лицензия	unknown=лицензя	multi=	extra=-
 версия	r=false	v=UNKNOWN_VERB	x=nil:nil	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
 парсер версия	r=true	v=nil	x=nil:nil	ev=MetaVersion	args=версия:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=парсер,версия,vargs=-	hints=	unknown=	multi=	extra=-
 версия парсер	r=true	v=nil	x=nil:nil	ev=MetaVersion	args=версия:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=парсер,версия,vargs=-	hints=	unknown=	multi=	extra=-
@@ -2031,7 +2043,7 @@
 парсер версия это	r=true	v=nil	x=nil:nil	ev=MetaVersion	args=версия:-:nil:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=парсер,версия,vargs=-	hints=nil:1	unknown=nil:1	multi=	extra=-
 парсер версия блабла	r=true	v=nil	x=nil:nil	ev=MetaVersion	args=версия:-:nil:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=парсер,версия,vargs=-	hints=nil:1	unknown=nil:1	multi=	extra=-
 парсер версия ктото	r=true	v=nil	x=nil:nil	ev=MetaVersion	args=версия:-:nil:r	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=парсер,версия,vargs=-	hints=nil:1	unknown=nil:1	multi=	extra=-
-парсер ерсия	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=версия	unknown=ерсия	multi=	extra=-
+парсер врсия	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=эксперт,глаголы,лицензия,версия	unknown=врсия	multi=	extra=-
 да	r=true	v=nil	x=nil:nil	ev=Yes	args=	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=да,vargs=-	hints=	unknown=	multi=	extra=-
 транскрипт да	r=true	v=nil	x=nil:nil	ev=MetaTranscriptOn	args=да:-:nil:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=транскрипт,да,vargs=-	hints=	unknown=	multi=	extra=-
 да транскрипт	r=true	v=nil	x=nil:nil	ev=Yes	args=	fields=skip=0,wild=0,def=0,extra=true,prio=0,words=да,vargs=-	hints=	unknown=	multi=	extra=-
@@ -2321,18 +2333,16 @@
 осмотреть назад	r=true	v=nil	x=nil:nil	ev=Exam	args=false:-:nil:o назад:@out_to:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=осмотреть,назад,vargs=-	hints=	unknown=	multi=	extra=-
 взять зал	r=true	v=nil	x=nil:nil	ev=Take	args=зал:main:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=взять,зал,vargs=-	hints=	unknown=	multi=	extra=-
 осмотреть зал	r=true	v=nil	x=nil:nil	ev=Exam	args=false:-:nil:o зал:main:1:r	fields=skip=0,wild=0,def=0,extra=false,prio=0,words=осмотреть,зал,vargs=-	hints=	unknown=	multi=	extra=-
-не открыть идти	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=на,на|в|во|>{noun}/вн,scene,enterable,внутрь|>{noun}/рд,scene,enterable,к|>{noun}/дт,scene,{compass2}	unknown=не,открыть	multi=	extra=-
-шепчущий тестприоритет взять сад	r=true	v=nil	x=nil:nil	ev=DumpPrioHigh	args=сад:plaingarden:1:r	fields=skip=2,wild=0,def=0,extra=false,prio=1,words=тестприоритет,сад,vargs=-	hints=	unknown=	multi=	extra=-
-ящик очень	r=false	v=UNKNOWN_VERB	x=nil:nil	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
-блабла зал север кроме тестприоритет	r=false	v=UNKNOWN_VERB	x=nil:nil	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
-пробросить на	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints={noun}/вн	unknown=на	multi=	extra=-
-шепчущий	r=false	v=UNKNOWN_VERB	x=nil:nil	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
-ключ камень вверх закрыть	r=true	v=nil	x=nil:nil	ev=Lock	args=ключ:key2:1:r вверх:@u_to:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=закрыть,ключ,вверх,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=закрыть ключом камень
-тестприоритет ящик ящик	r=true	v=nil	x=nil:nil	ev=DumpPrioHigh	args=ящик:box:1:r	fields=skip=0,wild=0,def=0,extra=true,prio=1,words=тестприоритет,ящик,vargs=-	hints=	unknown=	multi=	extra=-
-вверх камень блабла	r=false	v=UNKNOWN_VERB	x=nil:nil	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
-алмаз зал дверь пробросить открыть очень	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=за|>{noun}/вн	unknown=зал,дверь,открыть,очень	multi=	extra=-
-тестприоритет сравнить положить ящик пробросить	r=true	v=nil	x=nil:nil	ev=DumpPrioHigh	args=ящик:box:1:r	fields=skip=2,wild=0,def=0,extra=true,prio=1,words=тестприоритет,ящик,vargs=-	hints=	unknown=	multi=	extra=-
-пёс с с север	r=false	v=UNKNOWN_VERB	x=nil:nil	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
+открыть	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints={noun}/вн,~{noun}/тв,held	unknown=	multi=	extra=-
+проверить шепчущий тестприоритет взять сад кроме	r=true	v=nil	x=nil:nil	ev=DumpVarg2	args=сад:plaingarden:1:r	fields=skip=3,wild=0,def=0,extra=false,prio=0,words=проверить,сад,кроме,vargs=кроме	hints=	unknown=	multi=	extra=-
+очень пробросить блабла зал север	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=за|>{noun}/вн	unknown=север	multi=	extra=-
+тестприоритет положить	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints={noun}/вн	unknown=положить	multi=	extra=-
+на самоцвет шепчущий валун ключ	r=true	v=nil	x=nil:nil	ev=Enter	args=на:-:nil:r валун:stone:1:r	fields=skip=2,wild=0,def=0,extra=true,prio=0,words=идти,на,валун,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
+вверх закрыть кристалл тестприоритет ящик	r=false	v=MULTIPLE	x=nil:nil	ev=-	args=	fields=-	hints=~на|>{noun}/вн,held	unknown=кристалл,тестприоритет,ящик	multi=красный кристалл,синий кристалл	extra=закрыть вверх
+из вверх камень блабла с	r=false	v=UNKNOWN_VERB	x=nil:nil	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
+зал дверь пробросить открыть	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints=за|>{noun}/вн	unknown=дверь,открыть	multi=	extra=-
+закрыть тестприоритет сравнить положить ящик	r=true	v=nil	x=nil:nil	ev=Close	args=ящик:box:1:r	fields=skip=3,wild=0,def=0,extra=false,prio=0,words=закрыть,ящик,vargs=-	hints=nil:2	unknown=nil:2	multi=	extra=-
+валун пёс с с север	r=false	v=UNKNOWN_VERB	x=nil:nil	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
 за в блабла в	r=false	v=UNKNOWN_VERB	x=nil:nil	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
 блабла проверить осмотреть вверх камень	r=true	v=nil	x=nil:nil	ev=DumpVarg2	args=вверх:@u_to:1:r	fields=skip=2,wild=0,def=0,extra=false,prio=0,words=проверить,вверх,камень,vargs=камень	hints=	unknown=	multi=	extra=-
 самоцвет закрыть камень с взять закрыть	r=false	v=INCOMPLETE	x=nil:nil	ev=-	args=	fields=-	hints={noun}/тв,held,~на|>{noun}/вн,held	unknown=с,взять,закрыть	multi=	extra=закрыть камень
@@ -3521,3 +3531,5 @@
 смешать на валун самоцвет осмотреть мешок	r=true	v=nil	x=nil:nil	ev=DumpOpt	args=false:-:nil:o валун:stone:1:r	fields=skip=1,wild=0,def=0,extra=true,prio=0,words=смешать,валун,vargs=-	hints=	unknown=	multi=	extra=-
 север	r=nil	v=nil	x=Walk:@n_to	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
 под	r=false	v=UNKNOWN_VERB	x=nil:nil	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-
+за мешок проверить самоцвет сравнить взять	r=true	v=nil	x=nil:nil	ev=DumpVarg2	args=мешок:bag:1:r	fields=skip=1,wild=0,def=0,extra=false,prio=0,words=проверить,мешок,самоцвет,сравнить,взять,vargs=самоцвет,сравнить,взять	hints=	unknown=	multi=	extra=-
+шепчущий ящик на вверх	r=false	v=UNKNOWN_VERB	x=nil:nil	ev=-	args=	fields=-	hints=	unknown=	multi=	extra=-

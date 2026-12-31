@@ -1274,6 +1274,7 @@ MetaVerb {
   "expert on : MetaExpertOn",
   "expert off : MetaExpertOff",
   "verbs : MetaVerbs",
+  "license : MetaLicense",
   "version : MetaVersion",
 }
 
@@ -1289,6 +1290,13 @@ MetaVerb {
   "~autoplay",
   "MetaAutoplay"
 }
+end
+
+mp.msg.MetaLicense = function()
+  p("METAPARSER3 " .. mp.version .. "^")
+  p("Copyright 2018-2026 Peter Kosyh <pkosyh at yandex.ru>^")
+  p("MIT License.^^")
+  mp:MetaLicenseText()
 end
 
 mp.msg.MetaRestart.RESTART = "Restart?";

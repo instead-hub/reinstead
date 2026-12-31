@@ -1355,6 +1355,7 @@ MetaVerb {
   "эксперт да : MetaExpertOn",
   "эксперт нет : MetaExpertOff",
   "глаголы : MetaVerbs",
+  "лицензия : MetaLicense",
   "версия : MetaVersion",
 }
 
@@ -1375,6 +1376,13 @@ MetaVerb {
   "~автоскрипт",
   "MetaAutoplay"
 }
+end
+
+mp.msg.MetaLicense = function()
+  p("МЕТАПАРСЕР3 " .. mp.version .. "^")
+  p("Copyright 2018-2026 Peter Kosyh <pkosyh at yandex.ru>^")
+  p("Лицензия MIT.^^")
+  mp:MetaLicenseText()
 end
 
 mp.msg.MetaRestart.RESTART = "Начать заново?";
