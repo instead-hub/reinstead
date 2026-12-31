@@ -1350,7 +1350,7 @@ MetaVerb {
 }
 
 MetaVerb {
-  "#MetaExpert",
+  "#MetaParser",
   "~парсер",
   "эксперт да : MetaExpertOn",
   "эксперт нет : MetaExpertOff",

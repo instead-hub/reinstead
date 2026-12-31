@@ -1269,7 +1269,7 @@ MetaVerb {
 }
 
 MetaVerb {
-  "#MetaExpert",
+  "#MetaParser",
   "~parser",
   "expert on : MetaExpertOn",
   "expert off : MetaExpertOff",
